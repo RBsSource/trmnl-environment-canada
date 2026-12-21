@@ -5,19 +5,21 @@ dark_mode: 'no'
 static_data: ''
 polling_verb: get
 framework_version: latest
+serverless_language: ''
+refresh_interval_floor: ''
 polling_url: "{%- assign cid = city_ab -%}{%- case province -%}{%- when 'ab' -%}{%- assign cid = city_ab -%}{%- when 'bc' -%}{%- assign cid = city_bc -%}{%- when 'mb' -%}{%- assign cid = city_mb -%}{%- when 'nb' -%}{%- assign cid = city_nb -%}{%- when 'nl' -%}{%- assign cid = city_nl -%}{%- when 'ns' -%}{%- assign cid = city_ns -%}{%- when 'nt' -%}{%- assign cid = city_nt -%}{%- when 'nu' -%}{%- assign cid = city_nu -%}{%- when 'on' -%}{%- assign cid = city_on -%}{%- when 'pe' -%}{%- assign cid = city_pe -%}{%- when 'qc' -%}{%- assign cid = city_qc -%}{%- when 'sk' -%}{%- assign cid = city_sk -%}{%- when 'yt' -%}{%- assign cid = city_yt -%}{%- endcase -%}https://api.weather.gc.ca/collections/citypageweather-realtime/items?f=json&skipGeometry=true&identifier={{ cid }}&properties=name.{{ lang }},region.{{ lang }},currentConditions.temperature.value.{{ lang }},currentConditions.condition.{{ lang }},currentConditions.iconCode.value,currentConditions.relativeHumidity.value.{{ lang }},currentConditions.wind.speed.value.{{ lang }},currentConditions.wind.gust.value.{{ lang }},currentConditions.wind.direction.value.{{ lang }},currentConditions.windChill.value.{{ lang }},currentConditions.pressure.value.{{ lang }},currentConditions.pressure.tendency.{{ lang }},currentConditions.timestamp.{{ lang }},riseSet.sunrise.{{ lang }},riseSet.sunset.{{ lang }},warnings.description.{{ lang }},warnings.type.{{ lang }},forecastGroup.forecasts.period.textForecastName.{{ lang }},forecastGroup.forecasts.abbreviatedForecast.textSummary.{{ lang }},forecastGroup.forecasts.abbreviatedForecast.icon.value,forecastGroup.forecasts.temperatures.temperature.value.{{ lang }},forecastGroup.forecasts.temperatures.temperature.class.{{ lang }},forecastGroup.forecasts.textSummary.{{ lang }}"
 polling_headers: ''
-name: Environment Canada Weather
-description: Official ECCC forecasts & alerts
-recipe_overview: "Display official Canadian weather conditions, multi-day forecasts, and active severe weather alerts directly from Environment and Climate Change Canada (ECCC) via the MSC GeoMet OGC API (api.weather.gc.ca). This plugin requires zero external servers, zero API keys, and zero middleware: TRMNL polls ECCC directly using a single-language dotted property projection that reduces each response from roughly 35 KB to under 8 KB. Choose English or French first, then select any province or territory to reveal only the communities in that region—covering all 844 active Environment Canada forecast locations from Vancouver Island to St. John's and the Arctic territories. Responsive Full, Half Horizontal, Half Vertical, and Quadrant layouts scale cleanly across standard TRMNL and TRMNL (X) e-paper screens. Unofficial community plugin; contains information licensed under the Open Government Licence — Canada and is not affiliated with or endorsed by the Government of Canada."
-refresh_interval: 60
+polling_body: ''
+id: 577548
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
 custom_fields:
 - keyname: bio
   name: About This Plugin
   field_type: author_bio
-  description: "Unofficial community plugin displaying Canadian weather observations, multi-day forecasts, and active alerts directly from Environment and Climate Change Canada (api.weather.gc.ca). Contains information licensed under the Open Government Licence - Canada and is not affiliated with or endorsed by the Government of Canada. Supports all 844 ECCC communities in English and French with zero external servers."
+  description: Official Canadian weather observations, multi-day forecasts, and active alerts directly from Environment and Climate Change Canada (api.weather.gc.ca). Contains information licensed under the Open Government Licence - Canada. Supports all 844 ECCC communities in English and French with zero external servers.
   category: environment,nature
-  github_url: https://github.com/RBsSource/trmnl-environment-canada
+  github_url: https://github.com/rburwood
   email_address: robert.burwood@mac.com
 - keyname: lang
   field_type: select
@@ -33,21 +35,21 @@ custom_fields:
   description: Select a province or territory to show its city dropdown.
   default: ab
   options:
-  - "Alberta": "ab"
-  - "British Columbia": "bc"
-  - "Manitoba": "mb"
-  - "New Brunswick": "nb"
-  - "Newfoundland and Labrador": "nl"
-  - "Nova Scotia": "ns"
-  - "Northwest Territories": "nt"
-  - "Nunavut": "nu"
-  - "Ontario": "on"
-  - "Prince Edward Island": "pe"
-  - "Quebec": "qc"
-  - "Saskatchewan": "sk"
-  - "Yukon": "yt"
+  - Alberta: ab
+  - British Columbia: bc
+  - Manitoba: mb
+  - New Brunswick: nb
+  - Newfoundland and Labrador: nl
+  - Nova Scotia: ns
+  - Northwest Territories: nt
+  - Nunavut: nu
+  - Ontario: 'on'
+  - Prince Edward Island: pe
+  - Quebec: qc
+  - Saskatchewan: sk
+  - Yukon: yt
   conditional_validation:
-  - when: "ab"
+  - when: ab
     hidden:
     - city_bc
     - city_mb
@@ -61,7 +63,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "bc"
+  - when: bc
     hidden:
     - city_ab
     - city_mb
@@ -75,7 +77,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "mb"
+  - when: mb
     hidden:
     - city_ab
     - city_bc
@@ -89,7 +91,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "nb"
+  - when: nb
     hidden:
     - city_ab
     - city_bc
@@ -103,7 +105,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "nl"
+  - when: nl
     hidden:
     - city_ab
     - city_bc
@@ -117,7 +119,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "ns"
+  - when: ns
     hidden:
     - city_ab
     - city_bc
@@ -131,7 +133,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "nt"
+  - when: nt
     hidden:
     - city_ab
     - city_bc
@@ -145,7 +147,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "nu"
+  - when: nu
     hidden:
     - city_ab
     - city_bc
@@ -159,7 +161,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "on"
+  - when: 'on'
     hidden:
     - city_ab
     - city_bc
@@ -173,7 +175,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "pe"
+  - when: pe
     hidden:
     - city_ab
     - city_bc
@@ -187,7 +189,7 @@ custom_fields:
     - city_qc
     - city_sk
     - city_yt
-  - when: "qc"
+  - when: qc
     hidden:
     - city_ab
     - city_bc
@@ -201,7 +203,7 @@ custom_fields:
     - city_pe
     - city_sk
     - city_yt
-  - when: "sk"
+  - when: sk
     hidden:
     - city_ab
     - city_bc
@@ -215,7 +217,7 @@ custom_fields:
     - city_pe
     - city_qc
     - city_yt
-  - when: "yt"
+  - when: yt
     hidden:
     - city_ab
     - city_bc
@@ -234,939 +236,942 @@ custom_fields:
   name: City (Alberta)
   description: Choose an Environment Canada forecast location in Alberta.
   optional: true
-  default: "ab-50"
+  default: ab-50
   options:
-  - "Airdrie": "ab-12"
-  - "Athabasca": "ab-10"
-  - "Banff": "ab-49"
-  - "Barrhead": "ab-2"
-  - "Beaverlodge": "ab-57"
-  - "Bow Island": "ab-43"
-  - "Bow Valley Provincial Park": "ab-42"
-  - "Bowness": "ab-61"
-  - "Breton": "ab-36"
-  - "Brooks": "ab-58"
-  - "Calgary": "ab-52"
-  - "Camrose": "ab-18"
-  - "Canmore": "ab-3"
-  - "Cardston": "ab-64"
-  - "Claresholm": "ab-60"
-  - "Cochrane": "ab-1"
-  - "Cold Lake": "ab-23"
-  - "Coronation": "ab-59"
-  - "Crowsnest": "ab-17"
-  - "Drayton Valley": "ab-48"
-  - "Drumheller": "ab-62"
-  - "Edmonton": "ab-50"
-  - "Edson": "ab-72"
-  - "Elk Island National Park of Canada / Parc national du Canada Elk Island": "ab-63"
-  - "Esther": "ab-67"
-  - "Fort Chipewyan": "ab-28"
-  - "Fort McMurray": "ab-20"
-  - "Garden Creek": "ab-65"
-  - "Grande Cache": "ab-45"
-  - "Grande Prairie": "ab-31"
-  - "High Level": "ab-24"
-  - "High River": "ab-4"
-  - "Highvale": "ab-68"
-  - "Hinton": "ab-14"
-  - "Jasper": "ab-70"
-  - "Kananaskis (Nakiska Ridgetop)": "ab-34"
-  - "Lac La Biche": "ab-32"
-  - "Lacombe": "ab-39"
-  - "Leduc": "ab-71"
-  - "Lethbridge": "ab-30"
-  - "Little Berland River": "ab-37"
-  - "Lloydminster": "ab-15"
-  - "Medicine Hat": "ab-51"
-  - "Mildred Lake": "ab-33"
-  - "Milk River": "ab-19"
-  - "Nordegg": "ab-38"
-  - "Okotoks": "ab-11"
-  - "Onefour": "ab-35"
-  - "Peace River": "ab-25"
-  - "Pincher Creek": "ab-46"
-  - "Rainbow Lake": "ab-21"
-  - "Red Deer": "ab-29"
-  - "Red Earth Creek": "ab-40"
-  - "Rocky Mountain House": "ab-16"
-  - "Slave Lake": "ab-54"
-  - "Stavely": "ab-44"
-  - "Stettler": "ab-5"
-  - "Stony Plain": "ab-22"
-  - "Strathmore": "ab-6"
-  - "Suffield": "ab-47"
-  - "Sundre": "ab-53"
-  - "Taber": "ab-7"
-  - "Three Hills": "ab-69"
-  - "Vauxhall": "ab-27"
-  - "Vegreville": "ab-26"
-  - "Wainwright": "ab-55"
-  - "Waterton Park": "ab-66"
-  - "Westlock": "ab-8"
-  - "Wetaskiwin": "ab-9"
-  - "Whitecourt": "ab-56"
-  - "Willow Creek Provincial Park": "ab-41"
+  - Airdrie: ab-12
+  - Athabasca: ab-10
+  - Banff: ab-49
+  - Barrhead: ab-2
+  - Beaverlodge: ab-57
+  - Bow Island: ab-43
+  - Bow Valley Provincial Park: ab-42
+  - Bowness: ab-61
+  - Breton: ab-36
+  - Brooks: ab-58
+  - Calgary: ab-52
+  - Camrose: ab-18
+  - Canmore: ab-3
+  - Cardston: ab-64
+  - Claresholm: ab-60
+  - Cochrane: ab-1
+  - Cold Lake: ab-23
+  - Coronation: ab-59
+  - Crowsnest: ab-17
+  - Drayton Valley: ab-48
+  - Drumheller: ab-62
+  - Edmonton: ab-50
+  - Edson: ab-72
+  - Elk Island National Park of Canada / Parc national du Canada Elk Island: ab-63
+  - Esther: ab-67
+  - Fort Chipewyan: ab-28
+  - Fort McMurray: ab-20
+  - Garden Creek: ab-65
+  - Grande Cache: ab-45
+  - Grande Prairie: ab-31
+  - High Level: ab-24
+  - High River: ab-4
+  - Highvale: ab-68
+  - Hinton: ab-14
+  - Jasper: ab-70
+  - Kananaskis (Nakiska Ridgetop): ab-34
+  - Lac La Biche: ab-32
+  - Lacombe: ab-39
+  - Leduc: ab-71
+  - Lethbridge: ab-30
+  - Little Berland River: ab-37
+  - Lloydminster: ab-15
+  - Medicine Hat: ab-51
+  - Mildred Lake: ab-33
+  - Milk River: ab-19
+  - Nordegg: ab-38
+  - Okotoks: ab-11
+  - Onefour: ab-35
+  - Peace River: ab-25
+  - Pincher Creek: ab-46
+  - Rainbow Lake: ab-21
+  - Red Deer: ab-29
+  - Red Earth Creek: ab-40
+  - Rocky Mountain House: ab-16
+  - Slave Lake: ab-54
+  - Stavely: ab-44
+  - Stettler: ab-5
+  - Stony Plain: ab-22
+  - Strathmore: ab-6
+  - Suffield: ab-47
+  - Sundre: ab-53
+  - Taber: ab-7
+  - Three Hills: ab-69
+  - Vauxhall: ab-27
+  - Vegreville: ab-26
+  - Wainwright: ab-55
+  - Waterton Park: ab-66
+  - Westlock: ab-8
+  - Wetaskiwin: ab-9
+  - Whitecourt: ab-56
+  - Willow Creek Provincial Park: ab-41
 - keyname: city_bc
   field_type: select
   name: City (British Columbia)
   description: Choose an Environment Canada forecast location in British Columbia.
   optional: true
-  default: "bc-74"
+  default: bc-74
   options:
-  - "100 Mile House": "bc-7"
-  - "Abbotsford": "bc-81"
-  - "Agassiz": "bc-70"
-  - "Atlin": "bc-67"
-  - "Bella Bella": "bc-94"
-  - "Bella Coola": "bc-18"
-  - "Blue River": "bc-22"
-  - "Bodega Ridge Park": "bc-93"
-  - "Burns Lake": "bc-43"
-  - "Cache Creek": "bc-55"
-  - "Cadboro Bay": "bc-66"
-  - "Campbell River": "bc-19"
-  - "Cassiar": "bc-6"
-  - "Castlegar": "bc-21"
-  - "Chetwynd": "bc-23"
-  - "Chilliwack": "bc-24"
-  - "Clearwater": "bc-12"
-  - "Clinton": "bc-91"
-  - "Comox": "bc-61"
-  - "Courtenay": "bc-92"
-  - "Cranbrook": "bc-77"
-  - "Creston": "bc-26"
-  - "Cummins Lakes Park": "bc-95"
-  - "Dawson Creek": "bc-25"
-  - "Dease Lake": "bc-14"
-  - "Dome Creek": "bc-8"
-  - "Duncan": "bc-97"
-  - "Esquimalt": "bc-40"
-  - "Estevan Point": "bc-15"
-  - "Fort Nelson": "bc-83"
-  - "Fort St. John": "bc-78"
-  - "Gibsons": "bc-1"
-  - "Golden": "bc-34"
-  - "Gonzales Point": "bc-32"
-  - "Good Hope Lake": "bc-9"
-  - "Grand Forks": "bc-39"
-  - "Hope": "bc-36"
-  - "Invermere": "bc-72"
-  - "Kamloops": "bc-45"
-  - "Kelowna": "bc-48"
-  - "Kitimat": "bc-30"
-  - "Kootenay National Park of Canada / Parc national du Canada Kootenay": "bc-11"
-  - "Langley": "bc-100"
-  - "Liard River": "bc-87"
-  - "Lillooet": "bc-28"
-  - "Lytton": "bc-33"
-  - "Mackenzie": "bc-90"
-  - "Malahat": "bc-29"
-  - "Masset": "bc-56"
-  - "McBride": "bc-47"
-  - "Merritt": "bc-49"
-  - "Muncho Lake": "bc-63"
-  - "Nakusp": "bc-38"
-  - "Nanaimo": "bc-20"
-  - "Nelson": "bc-37"
-  - "Osoyoos": "bc-69"
-  - "Pemberton": "bc-16"
-  - "Penticton": "bc-84"
-  - "Pitt Meadows": "bc-35"
-  - "Port Alberni": "bc-46"
-  - "Port Hardy": "bc-89"
-  - "Powell River": "bc-58"
-  - "Prince George": "bc-79"
-  - "Prince Rupert": "bc-57"
-  - "Princeton": "bc-41"
-  - "Puntzi Mountain": "bc-42"
-  - "Qualicum Beach": "bc-98"
-  - "Quesnel": "bc-64"
-  - "Revelstoke": "bc-65"
-  - "Richmond": "bc-96"
-  - "Rock Creek": "bc-10"
-  - "Salmon Arm": "bc-51"
-  - "Sandspit": "bc-88"
-  - "Sechelt": "bc-3"
-  - "Smithers": "bc-82"
-  - "Sparwood": "bc-52"
-  - "Squamish": "bc-50"
-  - "Stewart": "bc-73"
-  - "Summerland": "bc-54"
-  - "Sunshine Valley": "bc-31"
-  - "Tatlayoko Lake": "bc-60"
-  - "Terrace": "bc-80"
-  - "Tetsa River (Provincial Park) / Tetsa River (Parc provincial)": "bc-53"
-  - "Tofino": "bc-17"
-  - "Trail": "bc-71"
-  - "Ucluelet": "bc-5"
-  - "Valemount": "bc-13"
-  - "Vancouver": "bc-74"
-  - "Vanderhoof": "bc-44"
-  - "Vernon": "bc-27"
-  - "Victoria": "bc-85"
-  - "Victoria (Hartland)": "bc-59"
-  - "Victoria Harbour": "bc-75"
-  - "West Vancouver": "bc-99"
-  - "Whistler": "bc-86"
-  - "White Rock": "bc-62"
-  - "Williams Lake": "bc-76"
-  - "Yoho National Park of Canada / Parc national du Canada Yoho": "bc-68"
+  - 100 Mile House: bc-7
+  - Abbotsford: bc-81
+  - Agassiz: bc-70
+  - Atlin: bc-67
+  - Bella Bella: bc-94
+  - Bella Coola: bc-18
+  - Blue River: bc-22
+  - Bodega Ridge Park: bc-93
+  - Burns Lake: bc-43
+  - Cache Creek: bc-55
+  - Cadboro Bay: bc-66
+  - Campbell River: bc-19
+  - Cassiar: bc-6
+  - Castlegar: bc-21
+  - Chetwynd: bc-23
+  - Chilliwack: bc-24
+  - Clearwater: bc-12
+  - Clinton: bc-91
+  - Comox: bc-61
+  - Courtenay: bc-92
+  - Cranbrook: bc-77
+  - Creston: bc-26
+  - Cummins Lakes Park: bc-95
+  - Dawson Creek: bc-25
+  - Dease Lake: bc-14
+  - Dome Creek: bc-8
+  - Duncan: bc-97
+  - Esquimalt: bc-40
+  - Estevan Point: bc-15
+  - Fort Nelson: bc-83
+  - Fort St. John: bc-78
+  - Gibsons: bc-1
+  - Golden: bc-34
+  - Gonzales Point: bc-32
+  - Good Hope Lake: bc-9
+  - Grand Forks: bc-39
+  - Hope: bc-36
+  - Invermere: bc-72
+  - Kamloops: bc-45
+  - Kelowna: bc-48
+  - Kitimat: bc-30
+  - Kootenay National Park of Canada / Parc national du Canada Kootenay: bc-11
+  - Langley: bc-100
+  - Liard River: bc-87
+  - Lillooet: bc-28
+  - Lytton: bc-33
+  - Mackenzie: bc-90
+  - Malahat: bc-29
+  - Masset: bc-56
+  - McBride: bc-47
+  - Merritt: bc-49
+  - Muncho Lake: bc-63
+  - Nakusp: bc-38
+  - Nanaimo: bc-20
+  - Nelson: bc-37
+  - Osoyoos: bc-69
+  - Pemberton: bc-16
+  - Penticton: bc-84
+  - Pitt Meadows: bc-35
+  - Port Alberni: bc-46
+  - Port Hardy: bc-89
+  - Powell River: bc-58
+  - Prince George: bc-79
+  - Prince Rupert: bc-57
+  - Princeton: bc-41
+  - Puntzi Mountain: bc-42
+  - Qualicum Beach: bc-98
+  - Quesnel: bc-64
+  - Revelstoke: bc-65
+  - Richmond: bc-96
+  - Rock Creek: bc-10
+  - Salmon Arm: bc-51
+  - Sandspit: bc-88
+  - Sechelt: bc-3
+  - Smithers: bc-82
+  - Sparwood: bc-52
+  - Squamish: bc-50
+  - Stewart: bc-73
+  - Summerland: bc-54
+  - Sunshine Valley: bc-31
+  - Tatlayoko Lake: bc-60
+  - Terrace: bc-80
+  - Tetsa River (Provincial Park) / Tetsa River (Parc provincial): bc-53
+  - Tofino: bc-17
+  - Trail: bc-71
+  - Ucluelet: bc-5
+  - Valemount: bc-13
+  - Vancouver: bc-74
+  - Vanderhoof: bc-44
+  - Vernon: bc-27
+  - Victoria: bc-85
+  - Victoria (Hartland): bc-59
+  - Victoria Harbour: bc-75
+  - West Vancouver: bc-99
+  - Whistler: bc-86
+  - White Rock: bc-62
+  - Williams Lake: bc-76
+  - Yoho National Park of Canada / Parc national du Canada Yoho: bc-68
 - keyname: city_mb
   field_type: select
   name: City (Manitoba)
   description: Choose an Environment Canada forecast location in Manitoba.
   optional: true
-  default: "mb-38"
+  default: mb-38
   options:
-  - "Altona": "mb-3"
-  - "Arnes": "mb-21"
-  - "Bachelors Island": "mb-43"
-  - "Berens River": "mb-54"
-  - "Bissett": "mb-33"
-  - "Bloodvein": "mb-37"
-  - "Brandon": "mb-52"
-  - "Brochet": "mb-53"
-  - "Carberry": "mb-35"
-  - "Carman": "mb-65"
-  - "Churchill": "mb-42"
-  - "Dauphin": "mb-58"
-  - "Deerwood": "mb-49"
-  - "Delta Beach": "mb-40"
-  - "Dominion City": "mb-2"
-  - "Emerson": "mb-47"
-  - "Fisher Branch": "mb-24"
-  - "Flin Flon": "mb-60"
-  - "Gillam": "mb-64"
-  - "Gimli": "mb-62"
-  - "Gods Lake": "mb-63"
-  - "Grand Beach": "mb-9"
-  - "Grand Rapids": "mb-57"
-  - "Gretna": "mb-48"
-  - "Hunters Point": "mb-50"
-  - "Island Lake": "mb-59"
-  - "Leaf Rapids": "mb-22"
-  - "Little Grand Rapids": "mb-18"
-  - "Lynn Lake": "mb-41"
-  - "McCreary": "mb-15"
-  - "Melita": "mb-45"
-  - "Minnedosa": "mb-10"
-  - "Morden": "mb-17"
-  - "Morris": "mb-11"
-  - "Norway House": "mb-25"
-  - "Oak Point": "mb-14"
-  - "Oxford House": "mb-27"
-  - "Pilot Mound": "mb-19"
-  - "Pinawa": "mb-44"
-  - "Poplar River": "mb-5"
-  - "Portage la Prairie": "mb-29"
-  - "Powerview-Pine Falls": "mb-4"
-  - "Pukatawagan": "mb-67"
-  - "Richer": "mb-6"
-  - "Roblin (26-28-W)": "mb-32"
-  - "Shamattawa": "mb-39"
-  - "Shilo": "mb-61"
-  - "Shoal Lake": "mb-28"
-  - "Snow Lake": "mb-12"
-  - "Souris": "mb-16"
-  - "Sprague": "mb-23"
-  - "Steinbach": "mb-13"
-  - "Swan River": "mb-46"
-  - "Tadoule Lake": "mb-51"
-  - "The Forks National Historic Site of Canada / Lieu historique national du Canada de La Fourche": "mb-36"
-  - "The Pas": "mb-30"
-  - "Thompson": "mb-34"
-  - "Turtle Mountain Provincial Park": "mb-66"
-  - "Victoria Beach": "mb-55"
-  - "Virden": "mb-20"
-  - "Vita": "mb-7"
-  - "Wasagaming": "mb-31"
-  - "West Hawk Lake": "mb-8"
-  - "Winkler": "mb-26"
-  - "Winnipeg": "mb-38"
-  - "York Factory": "mb-56"
+  - Altona: mb-3
+  - Arnes: mb-21
+  - Bachelors Island: mb-43
+  - Berens River: mb-54
+  - Bissett: mb-33
+  - Bloodvein: mb-37
+  - Brandon: mb-52
+  - Brochet: mb-53
+  - Carberry: mb-35
+  - Carman: mb-65
+  - Churchill: mb-42
+  - Dauphin: mb-58
+  - Deerwood: mb-49
+  - Delta Beach: mb-40
+  - Dominion City: mb-2
+  - Emerson: mb-47
+  - Fisher Branch: mb-24
+  - Flin Flon: mb-60
+  - Gillam: mb-64
+  - Gimli: mb-62
+  - Gods Lake: mb-63
+  - Grand Beach: mb-9
+  - Grand Rapids: mb-57
+  - Gretna: mb-48
+  - Hunters Point: mb-50
+  - Island Lake: mb-59
+  - Leaf Rapids: mb-22
+  - Little Grand Rapids: mb-18
+  - Lynn Lake: mb-41
+  - McCreary: mb-15
+  - Melita: mb-45
+  - Minnedosa: mb-10
+  - Morden: mb-17
+  - Morris: mb-11
+  - Norway House: mb-25
+  - Oak Point: mb-14
+  - Oxford House: mb-27
+  - Pilot Mound: mb-19
+  - Pinawa: mb-44
+  - Poplar River: mb-5
+  - Portage la Prairie: mb-29
+  - Powerview-Pine Falls: mb-4
+  - Pukatawagan: mb-67
+  - Richer: mb-6
+  - Roblin (26-28-W): mb-32
+  - Shamattawa: mb-39
+  - Shilo: mb-61
+  - Shoal Lake: mb-28
+  - Snow Lake: mb-12
+  - Souris: mb-16
+  - Sprague: mb-23
+  - Steinbach: mb-13
+  - Swan River: mb-46
+  - Tadoule Lake: mb-51
+  - The Forks National Historic Site of Canada / Lieu historique national du Canada de La Fourche: mb-36
+  - The Pas: mb-30
+  - Thompson: mb-34
+  - Turtle Mountain Provincial Park: mb-66
+  - Victoria Beach: mb-55
+  - Virden: mb-20
+  - Vita: mb-7
+  - Wasagaming: mb-31
+  - West Hawk Lake: mb-8
+  - Winkler: mb-26
+  - Winnipeg: mb-38
+  - York Factory: mb-56
 - keyname: city_nb
   field_type: select
   name: City (New Brunswick)
   description: Choose an Environment Canada forecast location in New Brunswick.
   optional: true
-  default: "nb-29"
+  default: nb-29
   options:
-  - "Bas-Caraquet": "nb-22"
-  - "Bathurst": "nb-28"
-  - "Campbellton": "nb-2"
-  - "Charlo": "nb-30"
-  - "Chipman": "nb-3"
-  - "Dalhousie": "nb-26"
-  - "Doaktown": "nb-4"
-  - "Edmundston": "nb-32"
-  - "Escuminac": "nb-34"
-  - "Fredericton": "nb-29"
-  - "Fundy National Park of Canada / Parc national du Canada Fundy": "nb-5"
-  - "Grand Manan": "nb-27"
-  - "Grand-Bouctouche": "nb-1"
-  - "Hennigar Corner": "nb-6"
-  - "Hopewell": "nb-8"
-  - "Kouchibouguac National Park of Canada / Parc national du Canada Kouchibouguac": "nb-9"
-  - "Maces Bay": "nb-33"
-  - "Miramichi": "nb-25"
-  - "Miscou Centre": "nb-31"
-  - "Moncton": "nb-36"
-  - "Mount Carleton Provincial Park / Parc provincial Mont Carleton": "nb-10"
-  - "Oromocto": "nb-11"
-  - "Quispamsis": "nb-12"
-  - "Richibucto": "nb-13"
-  - "Rogersville": "nb-14"
-  - "Sackville": "nb-15"
-  - "Saint Andrews": "nb-18"
-  - "Saint John": "nb-23"
-  - "Saint-Léonard": "nb-24"
-  - "Saint-Quentin (Restigouche)": "nb-16"
-  - "Shediac": "nb-17"
-  - "St. Stephen": "nb-35"
-  - "Sussex": "nb-19"
-  - "Tracadie": "nb-20"
-  - "Woodstock": "nb-21"
+  - Bas-Caraquet: nb-22
+  - Bathurst: nb-28
+  - Campbellton: nb-2
+  - Charlo: nb-30
+  - Chipman: nb-3
+  - Dalhousie: nb-26
+  - Doaktown: nb-4
+  - Edmundston: nb-32
+  - Escuminac: nb-34
+  - Fredericton: nb-29
+  - Fundy National Park of Canada / Parc national du Canada Fundy: nb-5
+  - Grand Manan: nb-27
+  - Grand-Bouctouche: nb-1
+  - Hennigar Corner: nb-6
+  - Hopewell: nb-8
+  - Kouchibouguac National Park of Canada / Parc national du Canada Kouchibouguac: nb-9
+  - Maces Bay: nb-33
+  - Miramichi: nb-25
+  - Miscou Centre: nb-31
+  - Moncton: nb-36
+  - Mount Carleton Provincial Park / Parc provincial Mont Carleton: nb-10
+  - Oromocto: nb-11
+  - Quispamsis: nb-12
+  - Richibucto: nb-13
+  - Rogersville: nb-14
+  - Sackville: nb-15
+  - Saint Andrews: nb-18
+  - Saint John: nb-23
+  - Saint-Léonard: nb-24
+  - Saint-Quentin (Restigouche): nb-16
+  - Shediac: nb-17
+  - St. Stephen: nb-35
+  - Sussex: nb-19
+  - Tracadie: nb-20
+  - Woodstock: nb-21
 - keyname: city_nl
   field_type: select
   name: City (Newfoundland and Labrador)
   description: Choose an Environment Canada forecast location in Newfoundland and Labrador.
   optional: true
-  default: "nl-24"
+  default: nl-24
   options:
-  - "Badger": "nl-34"
-  - "Bay Roberts": "nl-43"
-  - "Bonavista": "nl-14"
-  - "Buchans": "nl-4"
-  - "Burgeo": "nl-31"
-  - "Campbellton": "nl-2"
-  - "Cape Race": "nl-28"
-  - "Cartwright": "nl-32"
-  - "Cartwright Junction": "nl-47"
-  - "Channel-Port aux Basques": "nl-17"
-  - "Churchill Falls": "nl-21"
-  - "Clarenville": "nl-1"
-  - "Corner Brook": "nl-41"
-  - "Daniel's Harbour": "nl-33"
-  - "Deer Lake": "nl-39"
-  - "Englee": "nl-44"
-  - "Gander": "nl-16"
-  - "Grand Bank": "nl-5"
-  - "Grand Falls-Windsor": "nl-6"
-  - "Gros Morne National Park of Canada / Parc national du Canada du Gros-Morne": "nl-7"
-  - "Happy Valley - Goose Bay": "nl-23"
-  - "Hopedale": "nl-38"
-  - "L'Anse au Loup": "nl-45"
-  - "Labrador City": "nl-20"
-  - "LaScie": "nl-22"
-  - "Lewisporte": "nl-9"
-  - "Makkovik": "nl-25"
-  - "Marble Mountain Ski Area": "nl-26"
-  - "Mary's Harbour": "nl-29"
-  - "Marystown": "nl-3"
-  - "Musgrave Harbour": "nl-10"
-  - "Nain": "nl-40"
-  - "New-Wes-Valley": "nl-42"
-  - "Placentia": "nl-30"
-  - "Port au Choix": "nl-11"
-  - "Rigolet": "nl-46"
-  - "Rocky Harbour": "nl-13"
-  - "St. Alban's": "nl-8"
-  - "St. Anthony": "nl-37"
-  - "St. John's": "nl-24"
-  - "St. Lawrence": "nl-36"
-  - "Stephenville": "nl-27"
-  - "Terra Nova National Park of Canada / Parc national du Canada Terra-Nova": "nl-15"
-  - "Tshiashku-paushtikᵘ (Gull Island Rapids)": "nl-48"
-  - "Twillingate": "nl-35"
-  - "Wabush Lake": "nl-12"
-  - "Winterland": "nl-19"
-  - "Wreckhouse Brook": "nl-18"
+  - Badger: nl-34
+  - Bay Roberts: nl-43
+  - Bonavista: nl-14
+  - Buchans: nl-4
+  - Burgeo: nl-31
+  - Campbellton: nl-2
+  - Cape Race: nl-28
+  - Cartwright: nl-32
+  - Cartwright Junction: nl-47
+  - Channel-Port aux Basques: nl-17
+  - Churchill Falls: nl-21
+  - Clarenville: nl-1
+  - Corner Brook: nl-41
+  - Daniel's Harbour: nl-33
+  - Deer Lake: nl-39
+  - Englee: nl-44
+  - Gander: nl-16
+  - Grand Bank: nl-5
+  - Grand Falls-Windsor: nl-6
+  - Gros Morne National Park of Canada / Parc national du Canada du Gros-Morne: nl-7
+  - Happy Valley - Goose Bay: nl-23
+  - Hopedale: nl-38
+  - L'Anse au Loup: nl-45
+  - Labrador City: nl-20
+  - LaScie: nl-22
+  - Lewisporte: nl-9
+  - Makkovik: nl-25
+  - Marble Mountain Ski Area: nl-26
+  - Mary's Harbour: nl-29
+  - Marystown: nl-3
+  - Musgrave Harbour: nl-10
+  - Nain: nl-40
+  - New-Wes-Valley: nl-42
+  - Placentia: nl-30
+  - Port au Choix: nl-11
+  - Rigolet: nl-46
+  - Rocky Harbour: nl-13
+  - St. Alban's: nl-8
+  - St. Anthony: nl-37
+  - St. John's: nl-24
+  - St. Lawrence: nl-36
+  - Stephenville: nl-27
+  - Terra Nova National Park of Canada / Parc national du Canada Terra-Nova: nl-15
+  - Tshiashku-paushtikᵘ (Gull Island Rapids): nl-48
+  - Twillingate: nl-35
+  - Wabush Lake: nl-12
+  - Winterland: nl-19
+  - Wreckhouse Brook: nl-18
 - keyname: city_ns
   field_type: select
   name: City (Nova Scotia)
   description: Choose an Environment Canada forecast location in Nova Scotia.
   optional: true
-  default: "ns-19"
+  default: ns-19
   options:
-  - "Amherst": "ns-33"
-  - "Annapolis Royal": "ns-2"
-  - "Antigonish": "ns-3"
-  - "Baccaro": "ns-37"
-  - "Baddeck": "ns-4"
-  - "Bridgetown": "ns-5"
-  - "Bridgewater": "ns-6"
-  - "Canso": "ns-23"
-  - "Cape George (Antigonish)": "ns-41"
-  - "Caribou": "ns-34"
-  - "Chéticamp": "ns-38"
-  - "Dartmouth": "ns-40"
-  - "DeBaies Cove": "ns-36"
-  - "Digby": "ns-20"
-  - "Economy": "ns-7"
-  - "Eskasoni": "ns-44"
-  - "Fourchu": "ns-24"
-  - "Grand Étang": "ns-32"
-  - "Greenwood (Kings)": "ns-35"
-  - "Guysborough": "ns-8"
-  - "Halifax": "ns-19"
-  - "Ingonish": "ns-16"
-  - "Kejimkujik National Park of Canada / Parc national du Canada Kejimkujik": "ns-42"
-  - "Kentville": "ns-17"
-  - "Liverpool": "ns-39"
-  - "Lunenburg": "ns-21"
-  - "Malay Falls": "ns-22"
-  - "Moose Harbour": "ns-30"
-  - "New Glasgow": "ns-1"
-  - "North East Margaree": "ns-18"
-  - "North Mountain (Cape Breton) / North Mountain (Cap-Breton)": "ns-43"
-  - "Parrsboro": "ns-13"
-  - "Port Hawkesbury": "ns-26"
-  - "Sheet Harbour": "ns-10"
-  - "Shelburne": "ns-11"
-  - "St. Peter's": "ns-12"
-  - "Sydney": "ns-31"
-  - "Tatamagouche": "ns-14"
-  - "Tracadie": "ns-28"
-  - "Truro": "ns-25"
-  - "Westport": "ns-27"
-  - "Windsor": "ns-15"
-  - "Yarmouth": "ns-29"
+  - Amherst: ns-33
+  - Annapolis Royal: ns-2
+  - Antigonish: ns-3
+  - Baccaro: ns-37
+  - Baddeck: ns-4
+  - Bridgetown: ns-5
+  - Bridgewater: ns-6
+  - Canso: ns-23
+  - Cape George (Antigonish): ns-41
+  - Caribou: ns-34
+  - Chéticamp: ns-38
+  - Dartmouth: ns-40
+  - DeBaies Cove: ns-36
+  - Digby: ns-20
+  - Economy: ns-7
+  - Eskasoni: ns-44
+  - Fourchu: ns-24
+  - Grand Étang: ns-32
+  - Greenwood (Kings): ns-35
+  - Guysborough: ns-8
+  - Halifax: ns-19
+  - Ingonish: ns-16
+  - Kejimkujik National Park of Canada / Parc national du Canada Kejimkujik: ns-42
+  - Kentville: ns-17
+  - Liverpool: ns-39
+  - Lunenburg: ns-21
+  - Malay Falls: ns-22
+  - Moose Harbour: ns-30
+  - New Glasgow: ns-1
+  - North East Margaree: ns-18
+  - North Mountain (Cape Breton) / North Mountain (Cap-Breton): ns-43
+  - Parrsboro: ns-13
+  - Port Hawkesbury: ns-26
+  - Sheet Harbour: ns-10
+  - Shelburne: ns-11
+  - St. Peter's: ns-12
+  - Sydney: ns-31
+  - Tatamagouche: ns-14
+  - Tracadie: ns-28
+  - Truro: ns-25
+  - Westport: ns-27
+  - Windsor: ns-15
+  - Yarmouth: ns-29
 - keyname: city_nt
   field_type: select
   name: City (Northwest Territories)
   description: Choose an Environment Canada forecast location in Northwest Territories.
   optional: true
-  default: "nt-24"
+  default: nt-24
   options:
-  - "Aklavik": "nt-13"
-  - "Colville Lake": "nt-26"
-  - "Dettah": "nt-1"
-  - "Délįnę": "nt-22"
-  - "Ekati (Lac de Gras)": "nt-14"
-  - "Enterprise": "nt-2"
-  - "Fort Good Hope": "nt-5"
-  - "Fort Liard": "nt-29"
-  - "Fort McPherson": "nt-10"
-  - "Fort Providence": "nt-27"
-  - "Fort Resolution": "nt-3"
-  - "Fort Simpson": "nt-4"
-  - "Fort Smith": "nt-17"
-  - "Gamètì": "nt-18"
-  - "Hay River": "nt-8"
-  - "Indin River": "nt-28"
-  - "Inuvik": "nt-30"
-  - "Nahanni Butte": "nt-12"
-  - "Norman Wells": "nt-21"
-  - "Paulatuk": "nt-16"
-  - "Sachs Harbour": "nt-19"
-  - "Sambaa K'e": "nt-15"
-  - "Tuktoyaktuk": "nt-20"
-  - "Tulita": "nt-11"
-  - "Ulukhaktok": "nt-7"
-  - "Wekweètì": "nt-9"
-  - "Whatı̀": "nt-6"
-  - "Wrigley": "nt-23"
-  - "Yellowknife": "nt-24"
-  - "Łutselk'e": "nt-31"
+  - Aklavik: nt-13
+  - Colville Lake: nt-26
+  - Dettah: nt-1
+  - Délįnę: nt-22
+  - Ekati (Lac de Gras): nt-14
+  - Enterprise: nt-2
+  - Fort Good Hope: nt-5
+  - Fort Liard: nt-29
+  - Fort McPherson: nt-10
+  - Fort Providence: nt-27
+  - Fort Resolution: nt-3
+  - Fort Simpson: nt-4
+  - Fort Smith: nt-17
+  - Gamètì: nt-18
+  - Hay River: nt-8
+  - Indin River: nt-28
+  - Inuvik: nt-30
+  - Nahanni Butte: nt-12
+  - Norman Wells: nt-21
+  - Paulatuk: nt-16
+  - Sachs Harbour: nt-19
+  - Sambaa K'e: nt-15
+  - Tuktoyaktuk: nt-20
+  - Tulita: nt-11
+  - Ulukhaktok: nt-7
+  - Wekweètì: nt-9
+  - Whatı̀: nt-6
+  - Wrigley: nt-23
+  - Yellowknife: nt-24
+  - Łutselk'e: nt-31
 - keyname: city_nu
   field_type: select
   name: City (Nunavut)
   description: Choose an Environment Canada forecast location in Nunavut.
   optional: true
-  default: "nu-21"
+  default: nu-21
   options:
-  - "Alert": "nu-22"
-  - "Arctic Bay": "nu-10"
-  - "Arviat": "nu-20"
-  - "Baker Lake": "nu-14"
-  - "Cambridge Bay": "nu-15"
-  - "Chesterfield Inlet": "nu-17"
-  - "Clyde River": "nu-18"
-  - "Coral Harbour": "nu-9"
-  - "Ennadai": "nu-19"
-  - "Eureka": "nu-11"
-  - "Gjoa Haven": "nu-24"
-  - "Grise Fiord": "nu-12"
-  - "Igloolik": "nu-23"
-  - "Iqaluit": "nu-21"
-  - "Kimmirut": "nu-26"
-  - "Kinngait": "nu-2"
-  - "Kugaaruk": "nu-13"
-  - "Kugluktuk": "nu-16"
-  - "Nanisivik": "nu-1"
-  - "Naujaat": "nu-3"
-  - "Pangnirtung": "nu-7"
-  - "Pond Inlet": "nu-25"
-  - "Qikiqtarjuaq": "nu-5"
-  - "Rankin Inlet": "nu-28"
-  - "Resolute": "nu-27"
-  - "Sanikiluaq": "nu-29"
-  - "Sanirajak": "nu-4"
-  - "Taloyoak": "nu-8"
-  - "Whale Cove": "nu-6"
+  - Alert: nu-22
+  - Arctic Bay: nu-10
+  - Arviat: nu-20
+  - Baker Lake: nu-14
+  - Cambridge Bay: nu-15
+  - Chesterfield Inlet: nu-17
+  - Clyde River: nu-18
+  - Coral Harbour: nu-9
+  - Ennadai: nu-19
+  - Eureka: nu-11
+  - Gjoa Haven: nu-24
+  - Grise Fiord: nu-12
+  - Igloolik: nu-23
+  - Iqaluit: nu-21
+  - Kimmirut: nu-26
+  - Kinngait: nu-2
+  - Kugaaruk: nu-13
+  - Kugluktuk: nu-16
+  - Nanisivik: nu-1
+  - Naujaat: nu-3
+  - Pangnirtung: nu-7
+  - Pond Inlet: nu-25
+  - Qikiqtarjuaq: nu-5
+  - Rankin Inlet: nu-28
+  - Resolute: nu-27
+  - Sanikiluaq: nu-29
+  - Sanirajak: nu-4
+  - Taloyoak: nu-8
+  - Whale Cove: nu-6
 - keyname: city_on
   field_type: select
   name: City (Ontario)
   description: Choose an Environment Canada forecast location in Ontario.
   optional: true
-  default: "on-143"
+  default: on-143
   options:
-  - "Alexandria": "on-122"
-  - "Alliston": "on-114"
-  - "Apsley": "on-30"
-  - "Armstrong (Thunder Bay)": "on-111"
-  - "Atikokan": "on-148"
-  - "Attawapiskat": "on-164"
-  - "Bancroft": "on-102"
-  - "Barrie (Simcoe)": "on-151"
-  - "Barry's Bay": "on-133"
-  - "Beamsville": "on-47"
-  - "Beardmore (Thunder Bay)": "on-153"
-  - "Belleville": "on-3"
-  - "Big Trout Lake": "on-124"
-  - "Blind River": "on-21"
-  - "Bracebridge": "on-9"
-  - "Brampton": "on-4"
-  - "Brantford": "on-86"
-  - "Brent": "on-1"
-  - "Brockville": "on-8"
-  - "Burk's Falls": "on-31"
-  - "Burlington": "on-95"
-  - "Caledon": "on-32"
-  - "Cambridge (Waterloo)": "on-81"
-  - "Chapleau": "on-91"
-  - "Chatham-Kent": "on-11"
-  - "Cobourg": "on-75"
-  - "Cochrane (Cochrane)": "on-33"
-  - "Collingwood": "on-150"
-  - "Cornwall": "on-152"
-  - "Deep River": "on-83"
-  - "Dorion": "on-34"
-  - "Dryden": "on-72"
-  - "Dunchurch": "on-35"
-  - "Dundalk": "on-36"
-  - "Ear Falls": "on-167"
-  - "Earlton": "on-136"
-  - "Elliot Lake": "on-170"
-  - "Fenelon Falls": "on-44"
-  - "Fort Albany": "on-173"
-  - "Fort Erie": "on-12"
-  - "Fort Frances": "on-159"
-  - "Fort Severn": "on-171"
-  - "Gananoque": "on-90"
-  - "Geraldton": "on-70"
-  - "Goderich": "on-160"
-  - "Gogama": "on-37"
-  - "Gore Bay": "on-144"
-  - "Gravenhurst": "on-38"
-  - "Greater Sudbury / Grand Sudbury": "on-40"
-  - "Guelph": "on-5"
-  - "Gull Bay": "on-41"
-  - "Haldimand County": "on-42"
-  - "Haliburton (Haliburton)": "on-165"
-  - "Halton Hills": "on-68"
-  - "Hamilton": "on-77"
-  - "Hawkesbury": "on-71"
-  - "Hearst (Cochrane)": "on-73"
-  - "Hornepayne": "on-78"
-  - "Huntsville": "on-88"
-  - "Ignace": "on-156"
-  - "Kakabeka Falls": "on-145"
-  - "Kaladar": "on-43"
-  - "Kapuskasing (Cochrane)": "on-142"
-  - "Kemptville": "on-74"
-  - "Kenora (Kenora)": "on-96"
-  - "Killarney": "on-146"
-  - "Kincardine": "on-28"
-  - "Kingston": "on-69"
-  - "Kirkland Lake": "on-76"
-  - "Kitchener (Waterloo)": "on-82"
-  - "Lake of Two Rivers": "on-29"
-  - "Lake Superior Provincial Park": "on-45"
-  - "Lambton Shores": "on-46"
-  - "Lansdowne House": "on-87"
-  - "Leamington": "on-23"
-  - "Lindsay (Victoria)": "on-168"
-  - "Listowel": "on-51"
-  - "London": "on-137"
-  - "Marathon (Thunder Bay)": "on-108"
-  - "Markham": "on-85"
-  - "Metcalfe": "on-52"
-  - "Midland": "on-169"
-  - "Mine Centre": "on-48"
-  - "Mississauga (Peel)": "on-24"
-  - "Montreal River Harbour": "on-163"
-  - "Moosonee": "on-113"
-  - "Morrisburg": "on-92"
-  - "Mount Forest": "on-89"
-  - "Muskoka": "on-93"
-  - "Nakina": "on-97"
-  - "Napanee": "on-39"
-  - "New Tecumseth": "on-49"
-  - "Newmarket (York)": "on-25"
-  - "Niagara Falls": "on-125"
-  - "Nipigon": "on-26"
-  - "North Bay": "on-139"
-  - "Oakville": "on-79"
-  - "Ogoki": "on-101"
-  - "Oliphant": "on-62"
-  - "Orangeville": "on-140"
-  - "Orillia": "on-13"
-  - "Oshawa": "on-117"
-  - "Ottawa": "on-118"
-  - "Owen Sound": "on-7"
-  - "Oxtongue Lake": "on-53"
-  - "Parry Sound": "on-103"
-  - "Peawanuck": "on-99"
-  - "Pembroke": "on-131"
-  - "Petawawa": "on-112"
-  - "Peterborough": "on-121"
-  - "Pickering": "on-54"
-  - "Pickle Lake": "on-120"
-  - "Pikangikum": "on-55"
-  - "Pine Grove (Norfolk)": "on-50"
-  - "Port Carling": "on-56"
-  - "Port Colborne": "on-80"
-  - "Port Elgin": "on-19"
-  - "Port Perry": "on-149"
-  - "Prince Edward": "on-27"
-  - "Quinte West": "on-57"
-  - "Red Lake": "on-104"
-  - "Renfrew": "on-58"
-  - "Richmond Hill": "on-59"
-  - "Rodney": "on-172"
-  - "Rondeau Provincial Park": "on-141"
-  - "Sachigo Lake": "on-105"
-  - "Sandy Lake": "on-129"
-  - "Sarnia": "on-147"
-  - "Saugeen Shores": "on-60"
-  - "Sault Ste. Marie": "on-162"
-  - "Savant Lake": "on-134"
-  - "Sharbot Lake": "on-61"
-  - "Shelburne (Dufferin)": "on-84"
-  - "Simcoe (Norfolk)": "on-161"
-  - "Sioux Lookout": "on-135"
-  - "Sioux Narrows": "on-166"
-  - "Smiths Falls": "on-106"
-  - "St. Catharines": "on-107"
-  - "St. Thomas": "on-98"
-  - "Stirling (Hastings)": "on-115"
-  - "Stratford": "on-116"
-  - "Strathroy": "on-18"
-  - "Sudbury": "on-174"
-  - "Sydenham (Frontenac)": "on-63"
-  - "Temiskaming Shores": "on-22"
-  - "Terrace Bay": "on-123"
-  - "Thunder Bay (Thunder Bay)": "on-100"
-  - "Tillsonburg": "on-17"
-  - "Timmins (Cochrane)": "on-127"
-  - "Tobermory": "on-157"
-  - "Toronto": "on-143"
-  - "Toronto Island": "on-128"
-  - "Trenton": "on-126"
-  - "Upsala": "on-154"
-  - "Vaughan": "on-64"
-  - "Verner": "on-65"
-  - "Vineland": "on-109"
-  - "Walkerton": "on-16"
-  - "Wawa": "on-138"
-  - "Webequie": "on-132"
-  - "Welland": "on-14"
-  - "Westport": "on-66"
-  - "Whitby": "on-119"
-  - "White River": "on-67"
-  - "Wiarton": "on-130"
-  - "Winchester": "on-155"
-  - "Windsor": "on-94"
-  - "Wingham": "on-110"
-  - "Woodstock": "on-15"
-  - "Wunnummin Lake": "on-158"
+  - Alexandria: on-122
+  - Alliston: on-114
+  - Apsley: on-30
+  - Armstrong (Thunder Bay): on-111
+  - Atikokan: on-148
+  - Attawapiskat: on-164
+  - Bancroft: on-102
+  - Barrie (Simcoe): on-151
+  - Barry's Bay: on-133
+  - Beamsville: on-47
+  - Beardmore (Thunder Bay): on-153
+  - Belleville: on-3
+  - Big Trout Lake: on-124
+  - Blind River: on-21
+  - Bracebridge: on-9
+  - Brampton: on-4
+  - Brantford: on-86
+  - Brent: on-1
+  - Brockville: on-8
+  - Burk's Falls: on-31
+  - Burlington: on-95
+  - Caledon: on-32
+  - Cambridge (Waterloo): on-81
+  - Chapleau: on-91
+  - Chatham-Kent: on-11
+  - Cobourg: on-75
+  - Cochrane (Cochrane): on-33
+  - Collingwood: on-150
+  - Cornwall: on-152
+  - Deep River: on-83
+  - Dorion: on-34
+  - Dryden: on-72
+  - Dunchurch: on-35
+  - Dundalk: on-36
+  - Ear Falls: on-167
+  - Earlton: on-136
+  - Elliot Lake: on-170
+  - Fenelon Falls: on-44
+  - Fort Albany: on-173
+  - Fort Erie: on-12
+  - Fort Frances: on-159
+  - Fort Severn: on-171
+  - Gananoque: on-90
+  - Geraldton: on-70
+  - Goderich: on-160
+  - Gogama: on-37
+  - Gore Bay: on-144
+  - Gravenhurst: on-38
+  - Greater Sudbury / Grand Sudbury: on-40
+  - Guelph: on-5
+  - Gull Bay: on-41
+  - Haldimand County: on-42
+  - Haliburton (Haliburton): on-165
+  - Halton Hills: on-68
+  - Hamilton: on-77
+  - Hawkesbury: on-71
+  - Hearst (Cochrane): on-73
+  - Hornepayne: on-78
+  - Huntsville: on-88
+  - Ignace: on-156
+  - Kakabeka Falls: on-145
+  - Kaladar: on-43
+  - Kapuskasing (Cochrane): on-142
+  - Kemptville: on-74
+  - Kenora (Kenora): on-96
+  - Killarney: on-146
+  - Kincardine: on-28
+  - Kingston: on-69
+  - Kirkland Lake: on-76
+  - Kitchener (Waterloo): on-82
+  - Lake of Two Rivers: on-29
+  - Lake Superior Provincial Park: on-45
+  - Lambton Shores: on-46
+  - Lansdowne House: on-87
+  - Leamington: on-23
+  - Lindsay (Victoria): on-168
+  - Listowel: on-51
+  - London: on-137
+  - Marathon (Thunder Bay): on-108
+  - Markham: on-85
+  - Metcalfe: on-52
+  - Midland: on-169
+  - Mine Centre: on-48
+  - Mississauga (Peel): on-24
+  - Montreal River Harbour: on-163
+  - Moosonee: on-113
+  - Morrisburg: on-92
+  - Mount Forest: on-89
+  - Muskoka: on-93
+  - Nakina: on-97
+  - Napanee: on-39
+  - New Tecumseth: on-49
+  - Newmarket (York): on-25
+  - Niagara Falls: on-125
+  - Nipigon: on-26
+  - North Bay: on-139
+  - Oakville: on-79
+  - Ogoki: on-101
+  - Oliphant: on-62
+  - Orangeville: on-140
+  - Orillia: on-13
+  - Oshawa: on-117
+  - Ottawa: on-118
+  - Owen Sound: on-7
+  - Oxtongue Lake: on-53
+  - Parry Sound: on-103
+  - Peawanuck: on-99
+  - Pembroke: on-131
+  - Petawawa: on-112
+  - Peterborough: on-121
+  - Pickering: on-54
+  - Pickle Lake: on-120
+  - Pikangikum: on-55
+  - Pine Grove (Norfolk): on-50
+  - Port Carling: on-56
+  - Port Colborne: on-80
+  - Port Elgin: on-19
+  - Port Perry: on-149
+  - Prince Edward: on-27
+  - Quinte West: on-57
+  - Red Lake: on-104
+  - Renfrew: on-58
+  - Richmond Hill: on-59
+  - Rodney: on-172
+  - Rondeau Provincial Park: on-141
+  - Sachigo Lake: on-105
+  - Sandy Lake: on-129
+  - Sarnia: on-147
+  - Saugeen Shores: on-60
+  - Sault Ste. Marie: on-162
+  - Savant Lake: on-134
+  - Sharbot Lake: on-61
+  - Shelburne (Dufferin): on-84
+  - Simcoe (Norfolk): on-161
+  - Sioux Lookout: on-135
+  - Sioux Narrows: on-166
+  - Smiths Falls: on-106
+  - St. Catharines: on-107
+  - St. Thomas: on-98
+  - Stirling (Hastings): on-115
+  - Stratford: on-116
+  - Strathroy: on-18
+  - Sudbury: on-174
+  - Sydenham (Frontenac): on-63
+  - Temiskaming Shores: on-22
+  - Terrace Bay: on-123
+  - Thunder Bay (Thunder Bay): on-100
+  - Tillsonburg: on-17
+  - Timmins (Cochrane): on-127
+  - Tobermory: on-157
+  - Toronto: on-143
+  - Toronto Island: on-128
+  - Trenton: on-126
+  - Upsala: on-154
+  - Vaughan: on-64
+  - Verner: on-65
+  - Vineland: on-109
+  - Walkerton: on-16
+  - Wawa: on-138
+  - Webequie: on-132
+  - Welland: on-14
+  - Westport: on-66
+  - Whitby: on-119
+  - White River: on-67
+  - Wiarton: on-130
+  - Winchester: on-155
+  - Windsor: on-94
+  - Wingham: on-110
+  - Woodstock: on-15
+  - Wunnummin Lake: on-158
 - keyname: city_pe
   field_type: select
   name: City (Prince Edward Island)
   description: Choose an Environment Canada forecast location in Prince Edward Island.
   optional: true
-  default: "pe-5"
+  default: pe-5
   options:
-  - "Charlottetown": "pe-5"
-  - "Elmira": "pe-6"
-  - "Maple Plains": "pe-2"
-  - "Seacow Pond": "pe-1"
-  - "St. Peters Bay": "pe-4"
-  - "Summerside": "pe-3"
+  - Charlottetown: pe-5
+  - Elmira: pe-6
+  - Maple Plains: pe-2
+  - Seacow Pond: pe-1
+  - St. Peters Bay: pe-4
+  - Summerside: pe-3
 - keyname: city_qc
   field_type: select
   name: City (Quebec)
   description: Choose an Environment Canada forecast location in Quebec.
   optional: true
-  default: "qc-147"
+  default: qc-147
   options:
-  - "Akulivik": "qc-36"
-  - "Alma": "qc-144"
-  - "Amos (Abitibi)": "qc-168"
-  - "Amqui": "qc-146"
-  - "Aupaluk": "qc-117"
-  - "Baie-Comeau": "qc-160"
-  - "Baie-James": "qc-69"
-  - "Baie-Saint-Paul": "qc-165"
-  - "Beauceville": "qc-48"
-  - "Beauharnois": "qc-49"
-  - "Bernières": "qc-51"
-  - "Berthierville": "qc-25"
-  - "Blainville": "qc-52"
-  - "Blanc-Sablon": "qc-163"
-  - "Boisbriand": "qc-53"
-  - "Bonaventure": "qc-54"
-  - "Bécancour": "qc-50"
-  - "Candiac": "qc-55"
-  - "Cap-aux-Meules": "qc-103"
-  - "Cap-Chat": "qc-120"
-  - "Carignan (La Vallée-du-Richelieu)": "qc-56"
-  - "Carleton-sur-Mer": "qc-57"
-  - "Chambly": "qc-58"
-  - "Chandler": "qc-d4"
-  - "Chelsea": "qc-59"
-  - "Chevery": "qc-152"
-  - "Chibougamau": "qc-121"
-  - "Chénéville": "qc-17"
-  - "Coaticook": "qc-60"
-  - "Contrecœur": "qc-46"
-  - "Cowansville": "qc-61"
-  - "Delson": "qc-62"
-  - "Deux-Montagnes": "qc-63"
-  - "Dolbeau-Mistassini": "qc-64"
-  - "Donnacona": "qc-65"
-  - "Drummondville": "qc-2"
-  - "Dufour (Charlevoix)": "qc-119"
-  - "Farnham": "qc-140"
-  - "Fermont": "qc-29"
-  - "Forestville": "qc-27"
-  - "Forillon": "qc-67"
-  - "Forillon National Park of Canada / Parc national du Canada Forillon": "qc-95"
-  - "Gaspé": "qc-101"
-  - "Gatineau": "qc-126"
-  - "Gouin (Réservoir)": "qc-a1"
-  - "Granby": "qc-5"
-  - "Grande-Vallée (La Côte-de-Gaspé)": "qc-169"
-  - "Havre-Saint-Pierre": "qc-104"
-  - "Huntingdon": "qc-68"
-  - "Inukjuak": "qc-131"
-  - "Ivujivik": "qc-112"
-  - "Joliette": "qc-137"
-  - "Kamouraska": "qc-70"
-  - "Kangiqsualujjuaq": "qc-118"
-  - "Kangiqsujuaq": "qc-155"
-  - "Kangirsuk": "qc-159"
-  - "Kuujjuaq": "qc-150"
-  - "Kuujjuarapik": "qc-105"
-  - "L'Assomption": "qc-156"
-  - "L'Islet": "qc-77"
-  - "La Baie (Saguenay)": "qc-161"
-  - "La Grande Rivière": "qc-158"
-  - "La Grande-Quatre": "qc-100"
-  - "La Malbaie": "qc-11"
-  - "La Mauricie National Park of Canada / Parc national du Canada de la Mauricie": "qc-89"
-  - "La Prairie (Roussillon)": "qc-71"
-  - "La Sarre": "qc-45"
-  - "La Tuque": "qc-154"
-  - "Lac Raglan": "qc-99"
-  - "Lac-Mégantic": "qc-72"
-  - "Lachute": "qc-14"
-  - "Lanaudière": "qc-74"
-  - "Laval (Laval)": "qc-76"
-  - "Le Gardeur (L'Assomption)": "qc-d3"
-  - "Les Escoumins": "qc-26"
-  - "Longueuil": "qc-109"
-  - "Lorraine (Thérèse-De Blainville)": "qc-81"
-  - "Louiseville": "qc-d2"
-  - "Lévis": "qc-78"
-  - "Magog": "qc-83"
-  - "Manic-Cinq": "qc-153"
-  - "Maniwaki": "qc-102"
-  - "Marieville": "qc-84"
-  - "Mascouche": "qc-85"
-  - "Matagami": "qc-129"
-  - "Matane": "qc-15"
-  - "Matapédia": "qc-151"
-  - "Mingan (Minganie)": "qc-90"
-  - "Mirabel": "qc-123"
-  - "Mont-Joli": "qc-127"
-  - "Mont-Laurier": "qc-47"
-  - "Mont-Saint-Hilaire": "qc-92"
-  - "Mont-Tremblant": "qc-167"
-  - "Montmagny": "qc-124"
-  - "Montréal": "qc-147"
-  - "Murdochville": "qc-16"
-  - "Natashquan": "qc-125"
-  - "New Carlisle": "qc-111"
-  - "Nicolet": "qc-110"
-  - "Otterburn Park": "qc-93"
-  - "Paquin (Témiscamingue)": "qc-139"
-  - "Parc national de la Gaspésie": "qc-94"
-  - "Parent": "qc-114"
-  - "Percé": "qc-18"
-  - "Pincourt (Vaudreuil-Soulanges)": "qc-96"
-  - "Pointe-Saint-Méthode": "qc-73"
-  - "Pointe-à-la-Croix": "qc-20"
-  - "Pontiac": "qc-19"
-  - "Port-Cartier": "qc-97"
-  - "Port-Menier": "qc-142"
-  - "Prévost": "qc-98"
-  - "Puvirnituq": "qc-40"
-  - "Quaqtaq": "qc-106"
-  - "Québec": "qc-133"
-  - "Repentigny": "qc-a0"
-  - "Richelieu": "qc-21"
-  - "Rigaud": "qc-a2"
-  - "Rimouski": "qc-138"
-  - "Rivière-du-Loup": "qc-108"
-  - "Roberval": "qc-134"
-  - "Rosemère": "qc-a3"
-  - "Rouyn-Noranda": "qc-148"
-  - "Réserve faunique des Laurentides": "qc-113"
-  - "Réserve faunique La Vérendrye": "qc-30"
-  - "Saguenay": "qc-166"
-  - "Saint-Amable": "qc-a5"
-  - "Saint-Basile-le-Grand": "qc-a6"
-  - "Saint-Constant": "qc-a7"
-  - "Saint-Eustache": "qc-b4"
-  - "Saint-Félicien": "qc-b5"
-  - "Saint-Georges (Beauce-Sartigan)": "qc-b6"
-  - "Saint-Hyacinthe": "qc-22"
-  - "Saint-Jean-sur-Richelieu": "qc-28"
-  - "Saint-Jérôme (La Rivière-du-Nord)": "qc-13"
-  - "Saint-Lazare (Vaudreuil-Soulanges)": "qc-b7"
-  - "Saint-Lin–Laurentides": "qc-b8"
-  - "Saint-Luc (Le Haut-Richelieu)": "qc-b9"
-  - "Saint-Michel-des-Saints": "qc-c0"
-  - "Saint-Nicéphore": "qc-c1"
-  - "Saint-Rémi": "qc-c2"
-  - "Saint-Sauveur (Les Pays-d'en-Haut)": "qc-c3"
-  - "Saint-Timothée": "qc-c4"
-  - "Sainte-Agathe-des-Monts": "qc-33"
-  - "Sainte-Anne-des-Monts": "qc-a8"
-  - "Sainte-Anne-des-Plaines": "qc-a9"
-  - "Sainte-Catherine": "qc-b0"
-  - "Sainte-Julie": "qc-b1"
-  - "Sainte-Sophie (La Rivière-du-Nord)": "qc-b2"
-  - "Sainte-Thérèse (Thérèse-De Blainville)": "qc-b3"
-  - "Salaberry-de-Valleyfield": "qc-143"
-  - "Salluit": "qc-128"
-  - "Schefferville": "qc-115"
-  - "Sept-Îles": "qc-141"
-  - "Shawinigan": "qc-132"
-  - "Sherbrooke": "qc-136"
-  - "Sorel-Tracy": "qc-c6"
-  - "Sutton": "qc-135"
-  - "Tadoussac": "qc-107"
-  - "Tasiujaq": "qc-145"
-  - "Terrebonne": "qc-c7"
-  - "Thetford Mines": "qc-c8"
-  - "Tracy (Pierre-De Saurel)": "qc-c9"
-  - "Trois-Pistoles": "qc-24"
-  - "Trois-Rivières": "qc-130"
-  - "Témiscouata-sur-le-Lac": "qc-35"
-  - "Umiujaq": "qc-122"
-  - "Val-d'Or": "qc-149"
-  - "Val-des-Monts": "qc-42"
-  - "Val-des-Sources": "qc-38"
-  - "Vallée de la Matapédia": "qc-d0"
-  - "Vanier (Québec)": "qc-41"
-  - "Varennes": "qc-162"
-  - "Vaudreuil-Dorion": "qc-66"
-  - "Victoriaville": "qc-157"
-  - "Waskaganish": "qc-116"
+  - Akulivik: qc-36
+  - Alma: qc-144
+  - Amos (Abitibi): qc-168
+  - Amqui: qc-146
+  - Aupaluk: qc-117
+  - Baie-Comeau: qc-160
+  - Baie-James: qc-69
+  - Baie-Saint-Paul: qc-165
+  - Beauceville: qc-48
+  - Beauharnois: qc-49
+  - Bernières: qc-51
+  - Berthierville: qc-25
+  - Blainville: qc-52
+  - Blanc-Sablon: qc-163
+  - Boisbriand: qc-53
+  - Bonaventure: qc-54
+  - Bécancour: qc-50
+  - Candiac: qc-55
+  - Cap-aux-Meules: qc-103
+  - Cap-Chat: qc-120
+  - Carignan (La Vallée-du-Richelieu): qc-56
+  - Carleton-sur-Mer: qc-57
+  - Chambly: qc-58
+  - Chandler: qc-d4
+  - Chelsea: qc-59
+  - Chevery: qc-152
+  - Chibougamau: qc-121
+  - Chénéville: qc-17
+  - Coaticook: qc-60
+  - Contrecœur: qc-46
+  - Cowansville: qc-61
+  - Delson: qc-62
+  - Deux-Montagnes: qc-63
+  - Dolbeau-Mistassini: qc-64
+  - Donnacona: qc-65
+  - Drummondville: qc-2
+  - Dufour (Charlevoix): qc-119
+  - Farnham: qc-140
+  - Fermont: qc-29
+  - Forestville: qc-27
+  - Forillon: qc-67
+  - Forillon National Park of Canada / Parc national du Canada Forillon: qc-95
+  - Gaspé: qc-101
+  - Gatineau: qc-126
+  - Gouin (Réservoir): qc-a1
+  - Granby: qc-5
+  - Grande-Vallée (La Côte-de-Gaspé): qc-169
+  - Havre-Saint-Pierre: qc-104
+  - Huntingdon: qc-68
+  - Inukjuak: qc-131
+  - Ivujivik: qc-112
+  - Joliette: qc-137
+  - Kamouraska: qc-70
+  - Kangiqsualujjuaq: qc-118
+  - Kangiqsujuaq: qc-155
+  - Kangirsuk: qc-159
+  - Kuujjuaq: qc-150
+  - Kuujjuarapik: qc-105
+  - L'Assomption: qc-156
+  - L'Islet: qc-77
+  - La Baie (Saguenay): qc-161
+  - La Grande Rivière: qc-158
+  - La Grande-Quatre: qc-100
+  - La Malbaie: qc-11
+  - La Mauricie National Park of Canada / Parc national du Canada de la Mauricie: qc-89
+  - La Prairie (Roussillon): qc-71
+  - La Sarre: qc-45
+  - La Tuque: qc-154
+  - Lac Raglan: qc-99
+  - Lac-Mégantic: qc-72
+  - Lachute: qc-14
+  - Lanaudière: qc-74
+  - Laval (Laval): qc-76
+  - Le Gardeur (L'Assomption): qc-d3
+  - Les Escoumins: qc-26
+  - Longueuil: qc-109
+  - Lorraine (Thérèse-De Blainville): qc-81
+  - Louiseville: qc-d2
+  - Lévis: qc-78
+  - Magog: qc-83
+  - Manic-Cinq: qc-153
+  - Maniwaki: qc-102
+  - Marieville: qc-84
+  - Mascouche: qc-85
+  - Matagami: qc-129
+  - Matane: qc-15
+  - Matapédia: qc-151
+  - Mingan (Minganie): qc-90
+  - Mirabel: qc-123
+  - Mont-Joli: qc-127
+  - Mont-Laurier: qc-47
+  - Mont-Saint-Hilaire: qc-92
+  - Mont-Tremblant: qc-167
+  - Montmagny: qc-124
+  - Montréal: qc-147
+  - Murdochville: qc-16
+  - Natashquan: qc-125
+  - New Carlisle: qc-111
+  - Nicolet: qc-110
+  - Otterburn Park: qc-93
+  - Paquin (Témiscamingue): qc-139
+  - Parc national de la Gaspésie: qc-94
+  - Parent: qc-114
+  - Percé: qc-18
+  - Pincourt (Vaudreuil-Soulanges): qc-96
+  - Pointe-Saint-Méthode: qc-73
+  - Pointe-à-la-Croix: qc-20
+  - Pontiac: qc-19
+  - Port-Cartier: qc-97
+  - Port-Menier: qc-142
+  - Prévost: qc-98
+  - Puvirnituq: qc-40
+  - Quaqtaq: qc-106
+  - Québec: qc-133
+  - Repentigny: qc-a0
+  - Richelieu: qc-21
+  - Rigaud: qc-a2
+  - Rimouski: qc-138
+  - Rivière-du-Loup: qc-108
+  - Roberval: qc-134
+  - Rosemère: qc-a3
+  - Rouyn-Noranda: qc-148
+  - Réserve faunique des Laurentides: qc-113
+  - Réserve faunique La Vérendrye: qc-30
+  - Saguenay: qc-166
+  - Saint-Amable: qc-a5
+  - Saint-Basile-le-Grand: qc-a6
+  - Saint-Constant: qc-a7
+  - Saint-Eustache: qc-b4
+  - Saint-Félicien: qc-b5
+  - Saint-Georges (Beauce-Sartigan): qc-b6
+  - Saint-Hyacinthe: qc-22
+  - Saint-Jean-sur-Richelieu: qc-28
+  - Saint-Jérôme (La Rivière-du-Nord): qc-13
+  - Saint-Lazare (Vaudreuil-Soulanges): qc-b7
+  - Saint-Lin–Laurentides: qc-b8
+  - Saint-Luc (Le Haut-Richelieu): qc-b9
+  - Saint-Michel-des-Saints: qc-c0
+  - Saint-Nicéphore: qc-c1
+  - Saint-Rémi: qc-c2
+  - Saint-Sauveur (Les Pays-d'en-Haut): qc-c3
+  - Saint-Timothée: qc-c4
+  - Sainte-Agathe-des-Monts: qc-33
+  - Sainte-Anne-des-Monts: qc-a8
+  - Sainte-Anne-des-Plaines: qc-a9
+  - Sainte-Catherine: qc-b0
+  - Sainte-Julie: qc-b1
+  - Sainte-Sophie (La Rivière-du-Nord): qc-b2
+  - Sainte-Thérèse (Thérèse-De Blainville): qc-b3
+  - Salaberry-de-Valleyfield: qc-143
+  - Salluit: qc-128
+  - Schefferville: qc-115
+  - Sept-Îles: qc-141
+  - Shawinigan: qc-132
+  - Sherbrooke: qc-136
+  - Sorel-Tracy: qc-c6
+  - Sutton: qc-135
+  - Tadoussac: qc-107
+  - Tasiujaq: qc-145
+  - Terrebonne: qc-c7
+  - Thetford Mines: qc-c8
+  - Tracy (Pierre-De Saurel): qc-c9
+  - Trois-Pistoles: qc-24
+  - Trois-Rivières: qc-130
+  - Témiscouata-sur-le-Lac: qc-35
+  - Umiujaq: qc-122
+  - Val-d'Or: qc-149
+  - Val-des-Monts: qc-42
+  - Val-des-Sources: qc-38
+  - Vallée de la Matapédia: qc-d0
+  - Vanier (Québec): qc-41
+  - Varennes: qc-162
+  - Vaudreuil-Dorion: qc-66
+  - Victoriaville: qc-157
+  - Waskaganish: qc-116
 - keyname: city_sk
   field_type: select
   name: City (Saskatchewan)
   description: Choose an Environment Canada forecast location in Saskatchewan.
   optional: true
-  default: "sk-32"
+  default: sk-32
   options:
-  - "Assiniboia": "sk-51"
-  - "Biggar": "sk-2"
-  - "Broadview": "sk-48"
-  - "Buffalo Narrows": "sk-39"
-  - "Canora": "sk-3"
-  - "Carlyle": "sk-4"
-  - "Collins Bay": "sk-30"
-  - "Coronach": "sk-42"
-  - "Cypress Hills Provincial Park": "sk-29"
-  - "Eastend": "sk-45"
-  - "Elbow": "sk-18"
-  - "Estevan": "sk-53"
-  - "Fort Qu'Appelle": "sk-5"
-  - "Hudson Bay": "sk-17"
-  - "Humboldt": "sk-6"
-  - "Indian Head": "sk-43"
-  - "Kamsack": "sk-7"
-  - "Key Lake": "sk-20"
-  - "Kindersley": "sk-21"
-  - "La Loche": "sk-13"
-  - "La Ronge": "sk-38"
-  - "Last Mountain Lake National Wildlife Area / Réserve nationale de faune du Lac-Last-Mountain": "sk-35"
-  - "Leader": "sk-52"
-  - "Lloydminster": "sk-56"
-  - "Lucky Lake": "sk-14"
-  - "Maple Creek": "sk-16"
-  - "Meadow Lake": "sk-22"
-  - "Melfort": "sk-46"
-  - "Melville": "sk-8"
-  - "Moose Jaw": "sk-24"
-  - "Moosomin": "sk-9"
-  - "Nipawin": "sk-47"
-  - "North Battleford": "sk-34"
-  - "Outlook": "sk-37"
-  - "Oxbow": "sk-10"
-  - "Pelican Narrows": "sk-55"
-  - "Prince Albert": "sk-27"
-  - "Regina": "sk-32"
-  - "Rockglen": "sk-54"
-  - "Rosetown": "sk-23"
-  - "Rosthern": "sk-1"
-  - "Saskatoon": "sk-40"
-  - "Scott": "sk-26"
-  - "Shaunavon": "sk-11"
-  - "Southend Reindeer": "sk-50"
-  - "Spiritwood": "sk-25"
-  - "Stony Rapids": "sk-36"
-  - "Swift Current": "sk-41"
-  - "Tisdale": "sk-12"
-  - "Uranium City": "sk-44"
-  - "Val Marie": "sk-28"
-  - "Waskesiu Lake": "sk-15"
-  - "Watrous": "sk-49"
-  - "Weyburn": "sk-31"
-  - "Wynyard": "sk-19"
-  - "Yorkton": "sk-33"
+  - Assiniboia: sk-51
+  - Biggar: sk-2
+  - Broadview: sk-48
+  - Buffalo Narrows: sk-39
+  - Canora: sk-3
+  - Carlyle: sk-4
+  - Collins Bay: sk-30
+  - Coronach: sk-42
+  - Cypress Hills Provincial Park: sk-29
+  - Eastend: sk-45
+  - Elbow: sk-18
+  - Estevan: sk-53
+  - Fort Qu'Appelle: sk-5
+  - Hudson Bay: sk-17
+  - Humboldt: sk-6
+  - Indian Head: sk-43
+  - Kamsack: sk-7
+  - Key Lake: sk-20
+  - Kindersley: sk-21
+  - La Loche: sk-13
+  - La Ronge: sk-38
+  - Last Mountain Lake National Wildlife Area / Réserve nationale de faune du Lac-Last-Mountain: sk-35
+  - Leader: sk-52
+  - Lloydminster: sk-56
+  - Lucky Lake: sk-14
+  - Maple Creek: sk-16
+  - Meadow Lake: sk-22
+  - Melfort: sk-46
+  - Melville: sk-8
+  - Moose Jaw: sk-24
+  - Moosomin: sk-9
+  - Nipawin: sk-47
+  - North Battleford: sk-34
+  - Outlook: sk-37
+  - Oxbow: sk-10
+  - Pelican Narrows: sk-55
+  - Prince Albert: sk-27
+  - Regina: sk-32
+  - Rockglen: sk-54
+  - Rosetown: sk-23
+  - Rosthern: sk-1
+  - Saskatoon: sk-40
+  - Scott: sk-26
+  - Shaunavon: sk-11
+  - Southend Reindeer: sk-50
+  - Spiritwood: sk-25
+  - Stony Rapids: sk-36
+  - Swift Current: sk-41
+  - Tisdale: sk-12
+  - Uranium City: sk-44
+  - Val Marie: sk-28
+  - Waskesiu Lake: sk-15
+  - Watrous: sk-49
+  - Weyburn: sk-31
+  - Wynyard: sk-19
+  - Yorkton: sk-33
 - keyname: city_yt
   field_type: select
   name: City (Yukon)
   description: Choose an Environment Canada forecast location in Yukon.
   optional: true
-  default: "yt-16"
+  default: yt-16
   options:
-  - "Beaver Creek": "yt-15"
-  - "Burwash Landing": "yt-7"
-  - "Carcross": "yt-2"
-  - "Carmacks": "yt-17"
-  - "Dawson": "yt-6"
-  - "Dempster (Highway) / Dempster (Route)": "yt-4"
-  - "Destruction Bay": "yt-1"
-  - "Faro": "yt-12"
-  - "Haines Junction": "yt-5"
-  - "Mayo": "yt-10"
-  - "Old Crow": "yt-11"
-  - "Rancheria": "yt-3"
-  - "Rock River": "yt-9"
-  - "Ross River": "yt-8"
-  - "Teslin": "yt-14"
-  - "Watson Lake": "yt-13"
-  - "Whitehorse": "yt-16"
+  - Beaver Creek: yt-15
+  - Burwash Landing: yt-7
+  - Carcross: yt-2
+  - Carmacks: yt-17
+  - Dawson: yt-6
+  - Dempster (Highway) / Dempster (Route): yt-4
+  - Destruction Bay: yt-1
+  - Faro: yt-12
+  - Haines Junction: yt-5
+  - Mayo: yt-10
+  - Old Crow: yt-11
+  - Rancheria: yt-3
+  - Rock River: yt-9
+  - Ross River: yt-8
+  - Teslin: yt-14
+  - Watson Lake: yt-13
+  - Whitehorse: yt-16
 - keyname: show_alerts
   field_type: boolean
   name: Show Weather Alerts Banner
   description: Highlight active ECCC warnings, watches, and weather statements.
   default: true
   optional: true
+name: Environment Canada Weather
+description: Official ECCC forecasts & alerts
+refresh_interval: 60
