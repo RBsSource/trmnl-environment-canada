@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Canadian Weather">
+  <rect width="512" height="512" rx="96" fill="#FFFFFF"/>
+  <!-- Stylized red maple leaf peeking behind upper-right of cloud -->
+  <path fill="#D52B1E" stroke="#111111" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"
+    d="M322 72
+       L342 128 L374 114 L360 172 L408 156 L396 188 L434 202 L386 244 L394 268 L340 264
+       L340 306 L312 306 L312 264 L258 268 L266 244 L218 202 L256 188 L244 156 L292 172 L278 114 L310 128 Z"/>
+  <!-- Bold flat weather cloud in foreground -->
+  <path fill="#FFFFFF" stroke="#111111" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"
+    d="M150 400
+       H364
+       C412 400 448 364 448 318
+       C448 276 416 242 374 238
+       C360 184 312 146 254 146
+       C186 146 130 200 128 268
+       C92 276 64 308 64 346
+       C64 378 102 400 150 400 Z"/>
+</svg>

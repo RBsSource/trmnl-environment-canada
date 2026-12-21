@@ -1,0 +1,117 @@
+{%- assign lang = trmnl.plugin_settings.custom_fields_values.lang | default: 'en' -%}
+{%- assign show_alerts_raw = trmnl.plugin_settings.custom_fields_values.show_alerts -%}
+{%- assign alerts_enabled = true -%}
+{%- if show_alerts_raw == false or show_alerts_raw == 'false' or show_alerts_raw == 'no' or show_alerts_raw == '0' -%}
+  {%- assign alerts_enabled = false -%}
+{%- endif -%}
+
+{%- if lang == 'fr' -%}
+  {%- assign lbl_plugin = 'Environnement Canada' -%}
+  {%- assign lbl_feels = 'Refroid.' -%}
+  {%- assign lbl_wind = 'Vent' -%}
+  {%- assign lbl_gust = 'Raf.' -%}
+  {%- assign lbl_hum = 'Humidité' -%}
+  {%- assign lbl_press = 'Pression' -%}
+  {%- assign lbl_high = 'Max' -%}
+  {%- assign lbl_low = 'Min' -%}
+  {%- assign lbl_alert = 'ALERTE' -%}
+  {%- assign lbl_no_data = 'Données météo indisponibles' -%}
+  {%- assign lbl_source = 'Source : ECCC' -%}
+  {%- assign lbl_updated = 'Obs.' -%}
+  {%- assign lbl_calm = 'Calme' -%}
+  {%- assign lbl_outlook = 'Prévisions' -%}
+{%- else -%}
+  {%- assign lbl_plugin = 'Environment Canada' -%}
+  {%- assign lbl_feels = 'Feels' -%}
+  {%- assign lbl_wind = 'Wind' -%}
+  {%- assign lbl_gust = 'Gusts' -%}
+  {%- assign lbl_hum = 'Humidity' -%}
+  {%- assign lbl_press = 'Pressure' -%}
+  {%- assign lbl_high = 'H' -%}
+  {%- assign lbl_low = 'L' -%}
+  {%- assign lbl_alert = 'ALERT' -%}
+  {%- assign lbl_no_data = 'Weather data unavailable' -%}
+  {%- assign lbl_source = 'Data: ECCC' -%}
+  {%- assign lbl_updated = 'Obs' -%}
+  {%- assign lbl_calm = 'Calm' -%}
+  {%- assign lbl_outlook = 'Outlook' -%}
+{%- endif -%}
+
+{%- assign feature = features[0] -%}
+{%- assign p = feature.properties -%}
+{%- assign city_name = p.name[lang] | default: p.name.en | default: p.name.fr -%}
+{%- assign region_name = p.region[lang] -%}
+{%- assign cc = p.currentConditions -%}
+{%- assign forecasts = p.forecastGroup.forecasts -%}
+{%- assign warnings = p.warnings -%}
+{%- assign has_alert = false -%}
+{%- if alerts_enabled and warnings != blank and warnings.size > 0 -%}
+  {%- assign has_alert = true -%}
+  {%- assign top_warning = warnings[0] -%}
+  {%- assign warning_text = top_warning.description[lang] | default: top_warning.type[lang] | upcase -%}
+{%- endif -%}
+
+{%- assign temp_val = cc.temperature.value[lang] -%}
+{%- assign temp_display = '' -%}
+{%- if temp_val != blank -%}
+  {%- assign temp_num = temp_val | round -%}
+  {%- assign temp_display = temp_num | append: '°' -%}
+{%- else -%}
+  {%- assign temp_display = '--°' -%}
+{%- endif -%}
+
+{%- assign cond_text = cc.condition[lang] -%}
+{%- if cond_text == blank and forecasts.size > 0 -%}
+  {%- assign cond_text = forecasts[0].abbreviatedForecast.textSummary[lang] -%}
+{%- endif -%}
+
+{%- assign wind_chill = cc.windChill.value[lang] -%}
+{%- assign wind_spd = cc.wind.speed.value[lang] -%}
+{%- assign wind_gust = cc.wind.gust.value[lang] -%}
+{%- assign wind_dir = cc.wind.direction.value[lang] -%}
+{%- assign humidity = cc.relativeHumidity.value[lang] -%}
+{%- assign pressure = cc.pressure.value[lang] -%}
+{%- assign tendency = cc.pressure.tendency[lang] -%}
+
+{%- assign icon_raw = cc.iconCode.value -%}
+{%- if icon_raw == blank and forecasts.size > 0 -%}
+  {%- assign icon_raw = forecasts[0].abbreviatedForecast.icon.value -%}
+{%- endif -%}
+{%- assign icon_code = '' -%}
+{%- if icon_raw != blank -%}
+  {%- assign icon_num = icon_raw | plus: 0 -%}
+  {%- if icon_num < 10 -%}
+    {%- assign icon_code = '0' | append: icon_num -%}
+  {%- else -%}
+    {%- assign icon_code = icon_num | append: '' -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign obs_time = '' -%}
+{%- if cc.timestamp[lang] != blank -%}
+  {%- assign obs_epoch = cc.timestamp[lang] | date: '%s' | plus: 0 -%}
+  {%- assign user_offset = trmnl.user.utc_offset | default: 0 | plus: 0 -%}
+  {%- assign local_epoch = obs_epoch | plus: user_offset -%}
+  {%- assign obs_time = local_epoch | date: '%H:%M' -%}
+{%- endif -%}
+
+{%- assign sunrise_time = '' -%}
+{%- if p.riseSet.sunrise[lang] != blank -%}
+  {%- assign sr_epoch = p.riseSet.sunrise[lang] | date: '%s' | plus: 0 -%}
+  {%- assign user_offset = trmnl.user.utc_offset | default: 0 | plus: 0 -%}
+  {%- assign sr_local = sr_epoch | plus: user_offset -%}
+  {%- assign sunrise_time = sr_local | date: '%H:%M' -%}
+{%- endif -%}
+
+{%- assign sunset_time = '' -%}
+{%- if p.riseSet.sunset[lang] != blank -%}
+  {%- assign ss_epoch = p.riseSet.sunset[lang] | date: '%s' | plus: 0 -%}
+  {%- assign user_offset = trmnl.user.utc_offset | default: 0 | plus: 0 -%}
+  {%- assign ss_local = ss_epoch | plus: user_offset -%}
+  {%- assign sunset_time = ss_local | date: '%H:%M' -%}
+{%- endif -%}
+
+{%- assign title_instance = city_name | default: lbl_plugin -%}
+{%- if obs_time != '' -%}
+  {%- assign title_instance = title_instance | append: ' · ' | append: lbl_updated | append: ' ' | append: obs_time -%}
+{%- endif -%}

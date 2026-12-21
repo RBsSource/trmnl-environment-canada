@@ -1,0 +1,4 @@
+dist/
+.trmnlp-build/
+__pycache__/
+*.pyc

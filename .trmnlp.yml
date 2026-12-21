@@ -1,0 +1,16 @@
+# TRMNLP local development configuration
+---
+watch:
+  - .trmnlp.yml
+  - src
+
+custom_fields:
+  lang: en
+  province: ab
+  city_ab: ab-50
+  show_alerts: true
+
+variables:
+  trmnl:
+    user:
+      utc_offset: -25200

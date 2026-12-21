@@ -1,0 +1,36 @@
+<div class="layout layout--col layout--stretch-x gap--space-between">
+  {% if p == blank %}
+  <span class="title title--small">{{ lbl_no_data }}</span>
+  {% else %}
+    {% if has_alert %}
+    <span class="label label--small label--inverted" data-clamp="1">{{ lbl_alert }}: {{ warning_text }}</span>
+    {% endif %}
+
+    <div class="flex flex--row flex--between flex--center-y gap--small">
+      <div class="flex flex--col flex--left gap--xsmall">
+        <span class="value value--xlarge value--tnums">{{ temp_display }}</span>
+        {% if cond_text != blank %}
+        <span class="description" data-clamp="1">{{ cond_text }}</span>
+        {% endif %}
+      </div>
+      {% if icon_code != '' %}
+      <img class="w--10 h--10 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ icon_code }}.gif" alt="" />
+      {% endif %}
+    </div>
+
+    <div class="flex flex--row flex--between">
+      {% for f in forecasts limit: 2 %}
+      {% assign f_temp = f.temperatures.temperature[0] %}
+      <span class="label label--small value--tnums">
+        {{ f.period.textForecastName[lang] | truncate: 8, '' }}:
+        {% if f_temp != blank %}{{ f_temp.value[lang] | round }}°{% else %}--{% endif %}
+      </span>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+<div class="title_bar">
+  <span class="title">{{ city_name | default: lbl_plugin }}</span>
+  <span class="instance">{{ lbl_source }}</span>
+</div>
