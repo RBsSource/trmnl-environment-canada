@@ -1,15 +1,15 @@
 <div class="layout layout--col layout--stretch-x gap--space-between">
   {% if p == blank %}
   <div class="flex flex--col flex--center-y gap--small">
-    <span class="title">{{ lbl_no_data }}</span>
-    <span class="description">{{ lbl_source }}</span>
+    <span class="title lg:title--large text--bold">{{ lbl_no_data }}</span>
+    <span class="description lg:description--xlarge">{{ lbl_source }}</span>
   </div>
   {% else %}
     {% if has_alert %}
     <div class="item item--emphasis-3">
       <div class="content">
-        <span class="label label--small label--inverted">{{ lbl_alert }}</span>
-        <span class="title title--small" data-clamp="1">{{ warning_text }}{% if warnings.size > 1 %} (+{{ warnings.size | minus: 1 }}){% endif %}</span>
+        <span class="label label--small lg:label--large label--inverted">{{ lbl_alert }}</span>
+        <span class="title title--small lg:title--large text--bold" data-clamp="1">{{ warning_text }}{% if warnings.size > 1 %} (+{{ warnings.size | minus: 1 }}){% endif %}</span>
       </div>
     </div>
     {% endif %}
@@ -18,15 +18,15 @@
       <div class="column">
         <div class="flex flex--row flex--left flex--center-y gap--medium">
           {% if icon_code != '' %}
-          <img class="w--14 h--14 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ icon_code }}.gif" alt="" />
+          <img class="w--14 h--14 lg:w--20 lg:h--20 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ icon_code }}.gif" alt="" />
           {% endif %}
           <div class="flex flex--col flex--left gap--xsmall">
-            <span class="value value--xlarge lg:value--xxlarge value--tnums">{{ temp_display }}</span>
+            <span class="value value--xlarge lg:value--xxlarge lg:landscape:value--giga value--tnums">{{ temp_display }}</span>
             {% if cond_text != blank %}
-            <span class="title title--small lg:title--base" data-clamp="2">{{ cond_text }}</span>
+            <span class="title title--small lg:title--large text--bold" data-clamp="2">{{ cond_text }}</span>
             {% endif %}
             {% if wind_chill != blank %}
-            <span class="label label--small">{{ lbl_feels }} {{ wind_chill | round }}°C</span>
+            <span class="label label--small lg:label--large">{{ lbl_feels }} {{ wind_chill | round }}°C</span>
             {% endif %}
           </div>
         </div>
@@ -34,59 +34,59 @@
 
       <div class="column">
         <div class="grid grid--cols-2 gap--medium">
-        <div class="item">
-          <div class="content">
-            <span class="label label--small">{{ lbl_wind }}</span>
-            <span class="title title--small">
-              {% if wind_spd != blank and wind_spd != 0 %}
-                {% if wind_dir != blank %}{{ wind_dir }} {% endif %}{{ wind_spd }} km/h
-              {% else %}
-                {{ lbl_calm }}
+          <div class="item">
+            <div class="content">
+              <span class="label label--small lg:label--large">{{ lbl_wind }}</span>
+              <span class="title title--small lg:title--large text--bold">
+                {% if wind_spd != blank and wind_spd != 0 %}
+                  {% if wind_dir != blank %}{{ wind_dir }} {% endif %}{{ wind_spd }} km/h
+                {% else %}
+                  {{ lbl_calm }}
+                {% endif %}
+              </span>
+              {% if wind_gust != blank and wind_gust != 0 %}
+              <span class="description lg:description--xlarge">{{ lbl_gust }} {{ wind_gust }} km/h</span>
               {% endif %}
-            </span>
-            {% if wind_gust != blank and wind_gust != 0 %}
-            <span class="description">{{ lbl_gust }} {{ wind_gust }} km/h</span>
-            {% endif %}
+            </div>
           </div>
-        </div>
 
-        <div class="item">
-          <div class="content">
-            <span class="label label--small">{{ lbl_hum }}</span>
-            <span class="title title--small">{% if humidity != blank %}{{ humidity }}%{% else %}--{% endif %}</span>
-            {% if sunrise_time != '' and sunset_time != '' %}
-            <span class="description">↑ {{ sunrise_time }} ↓ {{ sunset_time }}</span>
-            {% endif %}
-          </div>
-        </div>
-
-        <div class="item">
-          <div class="content">
-            <span class="label label--small">{{ lbl_press }}</span>
-            <span class="title title--small">{% if pressure != blank %}{{ pressure }} kPa{% else %}--{% endif %}</span>
-            {% if tendency != blank %}
-            <span class="description">{{ tendency }}</span>
-            {% endif %}
-          </div>
-        </div>
-
-        {% if forecasts.size > 0 %}
-        {% assign f0 = forecasts[0] %}
-        {% assign f0_temp = f0.temperatures.temperature[0] %}
-        <div class="item">
-          <div class="content">
-            <span class="label label--small">{{ f0.period.textForecastName[lang] }}</span>
-            <span class="title title--small">
-              {% if f0_temp != blank %}
-                {% if f0_temp.class[lang] == 'low' %}{{ lbl_low }}{% else %}{{ lbl_high }}{% endif %} {{ f0_temp.value[lang] | round }}°
-              {% else %}
-                --
+          <div class="item">
+            <div class="content">
+              <span class="label label--small lg:label--large">{{ lbl_hum }}</span>
+              <span class="title title--small lg:title--large text--bold">{% if humidity != blank %}{{ humidity }}%{% else %}--{% endif %}</span>
+              {% if sunrise_time != '' and sunset_time != '' %}
+              <span class="description lg:description--xlarge">↑ {{ sunrise_time }} ↓ {{ sunset_time }}</span>
               {% endif %}
-            </span>
-            <span class="description" data-clamp="1">{{ f0.abbreviatedForecast.textSummary[lang] }}</span>
+            </div>
           </div>
-        </div>
-        {% endif %}
+
+          <div class="item">
+            <div class="content">
+              <span class="label label--small lg:label--large">{{ lbl_press }}</span>
+              <span class="title title--small lg:title--large text--bold">{% if pressure != blank %}{{ pressure }} kPa{% else %}--{% endif %}</span>
+              {% if tendency != blank %}
+              <span class="description lg:description--xlarge">{{ tendency }}</span>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if forecasts.size > 0 %}
+          {% assign f0 = forecasts[0] %}
+          {% assign f0_temp = f0.temperatures.temperature[0] %}
+          <div class="item">
+            <div class="content">
+              <span class="label label--small lg:label--large">{{ f0.period.textForecastName[lang] }}</span>
+              <span class="title title--small lg:title--large text--bold">
+                {% if f0_temp != blank %}
+                  {% if f0_temp.class[lang] == 'low' %}{{ lbl_low }}{% else %}{{ lbl_high }}{% endif %} {{ f0_temp.value[lang] | round }}°
+                {% else %}
+                  --
+                {% endif %}
+              </span>
+              <span class="description lg:description--xlarge" data-clamp="1">{{ f0.abbreviatedForecast.textSummary[lang] }}</span>
+            </div>
+          </div>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -95,15 +95,15 @@
     <div class="divider"></div>
     <div class="item">
       <div class="content">
-        <span class="label label--small label--underline">{{ forecasts[0].period.textForecastName[lang] }} · {{ lbl_outlook }}</span>
-        <span class="description" data-clamp="2">{{ forecasts[0].textSummary[lang] }}</span>
+        <span class="label label--small lg:label--large label--underline">{{ forecasts[0].period.textForecastName[lang] }} · {{ lbl_outlook }}</span>
+        <span class="description lg:description--xlarge" data-clamp="2">{{ forecasts[0].textSummary[lang] }}</span>
       </div>
     </div>
     {% endif %}
 
     {% if forecasts.size > 1 %}
     <div class="divider"></div>
-    <div class="grid grid--cols-3 lg:grid--cols-5 gap--small">
+    <div class="grid grid--cols-3 lg:grid--cols-5 lg:portrait:grid--cols-3 gap--small">
       {% for f in forecasts offset: 1 limit: 5 %}
       {% assign f_temp = f.temperatures.temperature[0] %}
       {% assign f_icon_raw = f.abbreviatedForecast.icon.value %}
@@ -118,12 +118,12 @@
       {% endif %}
       <div class="item">
         <div class="content">
-          <span class="label label--small" data-clamp="1">{{ f.period.textForecastName[lang] }}</span>
+          <span class="label label--small lg:label--large" data-clamp="1">{{ f.period.textForecastName[lang] }}</span>
           <div class="flex flex--row flex--left flex--center-y gap--xsmall">
             {% if f_icon != '' %}
-            <img class="w--7 h--7 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ f_icon }}.gif" alt="" />
+            <img class="w--7 h--7 lg:w--12 lg:h--12 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ f_icon }}.gif" alt="" />
             {% endif %}
-            <span class="title title--small value--tnums">
+            <span class="title title--small lg:title--large text--bold value--tnums">
               {% if f_temp != blank %}
                 {% if f_temp.class[lang] == 'low' %}{{ lbl_low }}{% else %}{{ lbl_high }}{% endif %} {{ f_temp.value[lang] | round }}°
               {% else %}
@@ -131,7 +131,7 @@
               {% endif %}
             </span>
           </div>
-          <span class="description" data-clamp="2">{{ f.abbreviatedForecast.textSummary[lang] }}</span>
+          <span class="description lg:description--xlarge" data-clamp="2">{{ f.abbreviatedForecast.textSummary[lang] }}</span>
         </div>
       </div>
       {% endfor %}
