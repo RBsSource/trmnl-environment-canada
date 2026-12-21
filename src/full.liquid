@@ -21,7 +21,7 @@
           <img class="w--14 h--14 lg:w--20 lg:h--20 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ icon_code }}.gif" alt="" />
           {% endif %}
           <div class="flex flex--col flex--left gap--xsmall">
-            <span class="value value--xlarge lg:value--xxlarge lg:landscape:value--giga value--tnums">{{ temp_display }}</span>
+            <span class="value value--xlarge lg:value--xxlarge {% if temp_display.size > 3 %} lg:landscape:value--xxxlarge {% else %} lg:landscape:value--giga {% endif %} value--tnums">{{ temp_display }}</span>
             {% if cond_text != blank %}
             <span class="title title--small lg:title--large text--bold" data-clamp="2">{{ cond_text }}</span>
             {% endif %}

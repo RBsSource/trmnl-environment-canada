@@ -19,7 +19,7 @@
       <img class="w--12 h--12 lg:w--20 lg:h--20 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ icon_code }}.gif" alt="" />
       {% endif %}
       <div class="flex flex--col flex--left gap--xsmall">
-        <span class="value value--xlarge lg:value--xxxlarge value--tnums">{{ temp_display }}</span>
+        <span class="value value--xlarge {% if temp_display.size > 3 %} lg:landscape:value--xxxlarge lg:portrait:value--xxlarge {% else %} lg:value--xxxlarge {% endif %} value--tnums">{{ temp_display }}</span>
         {% if cond_text != blank %}
         <span class="title title--small lg:title--large text--bold" data-clamp="2">{{ cond_text }}</span>
         {% endif %}
