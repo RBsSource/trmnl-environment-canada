@@ -1,50 +1,50 @@
 <div class="layout layout--col layout--stretch-x gap--space-between">
   {% if p == blank %}
   <div class="flex flex--col flex--center-y gap--xsmall">
-    <span class="title title--small">{{ lbl_no_data }}</span>
-    <span class="label label--small">{{ lbl_source }}</span>
+    <span class="title title--small lg:title--large text--bold">{{ lbl_no_data }}</span>
+    <span class="label label--small lg:label--large">{{ lbl_source }}</span>
   </div>
   {% else %}
     {% if has_alert %}
     <div class="item item--emphasis-3">
       <div class="content">
-        <span class="label label--small label--inverted">{{ lbl_alert }}</span>
-        <span class="description" data-clamp="1">{{ warning_text }}</span>
+        <span class="label label--small lg:label--large label--inverted">{{ lbl_alert }}</span>
+        <span class="description lg:description--xlarge" data-clamp="1">{{ warning_text }}</span>
       </div>
     </div>
     {% endif %}
 
     <div class="flex flex--row flex--left flex--center-y gap--medium">
       {% if icon_code != '' %}
-      <img class="w--12 h--12 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ icon_code }}.gif" alt="" />
+      <img class="w--12 h--12 lg:w--20 lg:h--20 image--contain no-shrink" src="https://weather.gc.ca/weathericons/{{ icon_code }}.gif" alt="" />
       {% endif %}
       <div class="flex flex--col flex--left gap--xsmall">
-        <span class="value value--xlarge value--tnums">{{ temp_display }}</span>
+        <span class="value value--xlarge lg:value--xxxlarge value--tnums">{{ temp_display }}</span>
         {% if cond_text != blank %}
-        <span class="title title--small" data-clamp="2">{{ cond_text }}</span>
+        <span class="title title--small lg:title--large text--bold" data-clamp="2">{{ cond_text }}</span>
         {% endif %}
         {% if wind_chill != blank %}
-        <span class="label label--small">{{ lbl_feels }} {{ wind_chill | round }}°C</span>
+        <span class="label label--small lg:label--large">{{ lbl_feels }} {{ wind_chill | round }}°C</span>
         {% endif %}
       </div>
     </div>
 
     <div class="flex flex--row flex--between">
-      <span class="label label--small">{% if wind_spd != blank and wind_spd != 0 %}{{ wind_dir }} {{ wind_spd }} km/h{% else %}{{ lbl_calm }}{% endif %}</span>
-      <span class="label label--small">{% if humidity != blank %}{{ humidity }}%{% endif %}</span>
-      <span class="label label--small">{% if pressure != blank %}{{ pressure }} kPa{% endif %}</span>
+      <span class="label label--small lg:label--large">{% if wind_spd != blank and wind_spd != 0 %}{{ wind_dir }} {{ wind_spd }} km/h{% else %}{{ lbl_calm }}{% endif %}</span>
+      <span class="label label--small lg:label--large">{% if humidity != blank %}{{ humidity }}%{% endif %}</span>
+      <span class="label label--small lg:label--large">{% if pressure != blank %}{{ pressure }} kPa{% endif %}</span>
     </div>
 
     <div class="divider"></div>
 
-    <div class="flex flex--col gap--small">
-      {% for f in forecasts limit: 4 %}
+    <div class="flex flex--col flex--stretch-x gap--small">
+      {% for f in forecasts limit: 6 %}
       {% assign f_temp = f.temperatures.temperature[0] %}
-      <div class="item">
+      <div class="item{% if forloop.index > 4 %} hidden lg:portrait:flex{% endif %}">
         <div class="content">
-          <div class="flex flex--row flex--between flex--center-y">
-            <span class="label label--small" data-clamp="1">{{ f.period.textForecastName[lang] }}</span>
-            <span class="title title--small value--tnums">
+          <div class="flex flex--row flex--between flex--center-y w--full">
+            <span class="label label--small lg:label--large" data-clamp="1">{{ f.period.textForecastName[lang] }}</span>
+            <span class="title title--small lg:title--large text--bold value--tnums no-shrink">
               {% if f_temp != blank %}
                 {% if f_temp.class[lang] == 'low' %}{{ lbl_low }}{% else %}{{ lbl_high }}{% endif %} {{ f_temp.value[lang] | round }}°
               {% else %}
@@ -52,7 +52,7 @@
               {% endif %}
             </span>
           </div>
-          <span class="description" data-clamp="1">{{ f.abbreviatedForecast.textSummary[lang] }}</span>
+          <span class="description lg:description--xlarge" data-clamp="1">{{ f.abbreviatedForecast.textSummary[lang] }}</span>
         </div>
       </div>
       {% endfor %}
